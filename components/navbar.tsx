@@ -40,12 +40,12 @@ export function Navbar() {
   return (
     <header 
       className={`fixed top-0 inset-x-0 z-50 border-b transition-all duration-300 ${
-        scrolled ? "bg-[#080b14]/95 backdrop-blur-md supports-[backdrop-filter]:bg-[#080b14]/80 border-white/10 py-3" : "bg-transparent border-transparent py-5"
+        scrolled ? "bg-surface/90 backdrop-blur-xl supports-[backdrop-filter]:bg-surface/70 border-white/[0.08] py-3" : "bg-transparent border-transparent py-5"
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-8">
         <div className="flex lg:flex-1">
-          <Link href={`${basePath}/#home`} aria-label={tCommon("misc.brandAlt")} className="-m-1.5 p-1.5 flex items-center">
+          <Link href={`${basePath}/#home`} aria-label={tCommon("misc.brandAlt")} className="focus-ring -m-1.5 flex items-center rounded-md p-1.5">
             <Image
               src="/traflinq_dark_no_tagline-Photoroom.png"
               alt={tCommon("misc.brandAlt")}
@@ -61,7 +61,8 @@ export function Navbar() {
         <div className="flex lg:hidden">
           <button
             type="button"
-            className="inline-flex items-center justify-center rounded-full w-10 h-10 text-white/70 bg-white/5 border border-white/10"
+            className="focus-ring inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/80"
+            aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             <span className="sr-only">{tCommon("misc.toggleMenu")}</span>
@@ -73,12 +74,12 @@ export function Navbar() {
           </button>
         </div>
 
-        <div className="hidden lg:flex lg:gap-x-10">
+        <div className="hidden lg:flex lg:gap-x-8">
           {navItems.map((item) => (
             <Link
               key={item.id}
               href={item.href}
-              className="text-sm font-medium text-white/50 hover:text-white transition-colors tracking-wide"
+              className="focus-ring rounded-sm text-sm font-medium text-white/65 transition-colors hover:text-white"
             >
               {item.name}
             </Link>
@@ -90,23 +91,23 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setLocale(locale === "en" ? "ar" : "en")}
-              className="rounded-md px-2 py-1.5 text-xs font-bold text-white/50 hover:text-white hover:bg-white/5 transition-colors"
+              className="focus-ring rounded-md px-2 py-1.5 text-xs font-bold text-white/65 hover:text-white hover:bg-white/5 transition-colors"
               title={locale === "en" ? tCommon("locale.switchToArabic") : tCommon("locale.switchToEnglish")}
             >
-              <span className={locale === "en" ? "text-white" : "text-white/40"}>{tCommon("locale.english")}</span>
+              <span className={locale === "en" ? "text-white" : "text-white/55"}>{tCommon("locale.english")}</span>
               <span className="mx-1.5 text-white/20">|</span>
-              <span className={locale === "ar" ? "text-white" : "text-white/40"}>{tCommon("locale.arabic")}</span>
+              <span className={locale === "ar" ? "text-white" : "text-white/55"}>{tCommon("locale.arabic")}</span>
             </button>
           )}
-          <Link href="https://calendar.app.google/qeHQgMANfWNr77yz6" target="_blank" rel="noopener noreferrer">
-            <Button
-              variant="outline"
-              size="lg"
-              className="border-primary/30 text-primary hover:bg-primary hover:text-white hover:border-primary transition-all text-sm font-semibold tracking-wide h-11 px-8"
-            >
+          <Button
+            size="lg"
+            asChild
+            className="h-10 rounded-lg bg-primary px-5 text-sm font-semibold text-ink hover:bg-[#ff9a2e] focus-visible:ring-primary/60"
+          >
+            <Link href="https://calendar.app.google/qeHQgMANfWNr77yz6" target="_blank" rel="noopener noreferrer">
               {tCommon("actions.bookDemo")}
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
       </nav>
 
@@ -116,7 +117,7 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden overflow-hidden bg-[#080b14] border-t border-white/5"
+            className="lg:hidden overflow-hidden bg-surface border-t border-white/[0.08]"
           >
             <div className="space-y-1 px-6 pb-8 pt-4">
               {isSaudiRoute && (
@@ -126,9 +127,9 @@ export function Navbar() {
                     onClick={() => setLocale(locale === "en" ? "ar" : "en")}
                     className="rounded-md px-2 py-1.5 text-sm font-bold text-white/50 hover:text-white transition-colors"
                   >
-                    <span className={locale === "en" ? "text-white" : "text-white/40"}>{tCommon("locale.english")}</span>
+                    <span className={locale === "en" ? "text-white" : "text-white/55"}>{tCommon("locale.english")}</span>
                     <span className="mx-1.5 text-white/20">|</span>
-                    <span className={locale === "ar" ? "text-white" : "text-white/40"}>{tCommon("locale.arabic")}</span>
+                    <span className={locale === "ar" ? "text-white" : "text-white/55"}>{tCommon("locale.arabic")}</span>
                   </button>
                 </div>
               )}
@@ -141,7 +142,7 @@ export function Navbar() {
                 >
                   <Link
                     href={item.href}
-                    className="block rounded-lg py-3 text-lg font-medium text-white/60 hover:text-white transition-colors"
+                    className="focus-ring block rounded-lg py-3 text-lg font-medium text-white/75 transition-colors hover:text-white"
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     {item.name}
@@ -154,11 +155,11 @@ export function Navbar() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
               >
-                <Link href="https://calendar.app.google/qeHQgMANfWNr77yz6" target="_blank" rel="noopener noreferrer" className="block w-full" onClick={() => setMobileMenuOpen(false)}>
-                  <Button className="w-full bg-primary text-white hover:bg-primary/90 h-12 text-base font-bold">
+                <Button asChild className="h-12 w-full rounded-lg bg-primary text-base font-semibold text-ink hover:bg-[#ff9a2e]">
+                  <Link href="https://calendar.app.google/qeHQgMANfWNr77yz6" target="_blank" rel="noopener noreferrer" onClick={() => setMobileMenuOpen(false)}>
                     {tCommon("actions.bookDemo")}
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </motion.div>
             </div>
           </motion.div>

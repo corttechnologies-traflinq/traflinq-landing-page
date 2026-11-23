@@ -46,11 +46,11 @@ export function SelfAuditSection() {
   return (
     <section
       id="self-audit"
-      className="scroll-mt-24 border-t border-white/[0.04] bg-[#080b14] py-16 sm:py-20"
+      className="scroll-mt-20 border-t border-white/[0.05] bg-surface py-24 sm:py-32"
     >
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute start-1/4 top-1/2 h-[420px] w-[420px] -translate-y-1/2 rounded-full bg-primary/6 blur-[120px]" />
+          <div className="absolute start-1/4 top-1/2 h-[420px] w-[420px] -translate-y-1/2 rounded-full bg-primary/[0.05] blur-[120px]" />
         </div>
 
         <motion.div
@@ -58,23 +58,23 @@ export function SelfAuditSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="relative mb-8 text-center"
+          className="relative mb-12 text-center"
         >
-          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-primary/80">
-            <ClipboardCheck className="h-3.5 w-3.5" />
+          <p className="eyebrow">
+            <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
             {t("badge")}
-          </span>
-          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          </p>
+          <h2 className="mt-5 text-balance text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] text-white sm:text-5xl">
             {t("title")}
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-white/45">
+          <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-7 text-white/65 sm:text-lg sm:leading-8">
             {t("subtext")}
           </p>
 
           <div
             role="tablist"
             aria-label={t("title")}
-            className="mx-auto mt-6 inline-flex flex-wrap items-center justify-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1"
+            className="mx-auto mt-8 inline-flex flex-wrap items-center justify-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1"
           >
             {MODES.map(({ key, icon: Icon }) => (
               <button
@@ -83,8 +83,8 @@ export function SelfAuditSection() {
                 role="tab"
                 aria-selected={mode === key}
                 onClick={() => setMode(key)}
-                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-colors sm:text-sm ${
-                  mode === key ? "bg-primary text-white" : "text-white/45 hover:text-white"
+                className={`focus-ring inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-colors sm:text-sm ${
+                  mode === key ? "bg-white text-ink" : "text-white/65 hover:text-white"
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -100,7 +100,7 @@ export function SelfAuditSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="flex h-full flex-col rounded-3xl border border-white/[0.07] bg-white/[0.025] p-5 sm:p-6 backdrop-blur-sm"
+            className="panel flex h-full flex-col rounded-3xl p-5 sm:p-7"
           >
             <AuditFormCard
               key={mode}
@@ -119,22 +119,22 @@ export function SelfAuditSection() {
             transition={{ duration: 0.7, ease: "easeOut", delay: 0.05 }}
             className="flex h-full flex-col gap-3"
           >
-            <div className="flex-1 rounded-3xl border border-white/[0.07] bg-white/[0.02] p-4 sm:p-5">
-              <p className="mb-3 text-xs font-medium uppercase tracking-widest text-white/30">
+            <div className="panel flex-1 rounded-3xl p-5 sm:p-6">
+              <p className="mb-4 text-xs font-medium uppercase tracking-[0.14em] text-white/55">
                 {t("output.pillarsHeading")}
               </p>
               <div className="space-y-2">
                 {PILLAR_KEYS.map(({ key, icon: Icon }) => (
                   <div
                     key={key}
-                    className="flex items-start gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] px-3.5 py-2.5"
+                    className="flex items-start gap-3 rounded-2xl border border-white/[0.06] bg-black/15 px-4 py-3"
                   >
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10">
-                      <Icon className="h-3.5 w-3.5 text-primary" />
+                    <div className="icon-tile h-8 w-8 rounded-lg">
+                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
                       <h3 className="text-sm font-semibold text-white">{t(`${mode}.pillars.${key}.title`)}</h3>
-                      <p className="mt-0.5 text-sm leading-snug text-white/45">
+                      <p className="mt-0.5 text-sm leading-snug text-white/65">
                         {t(`${mode}.pillars.${key}.description`)}
                       </p>
                     </div>
@@ -143,33 +143,34 @@ export function SelfAuditSection() {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-primary/20 bg-primary/[0.04] px-5 py-4">
+            <div className="rounded-3xl border border-primary/25 bg-primary/[0.05] px-5 py-5">
               {inputsValid ? (
-                <Link href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="block">
-                  <Button
-                    size="lg"
-                    className="h-10 w-full gap-2 bg-primary text-sm font-semibold text-white hover:bg-primary/90"
-                  >
+                <Button
+                  size="lg"
+                  asChild
+                  className="h-11 w-full gap-2 rounded-lg bg-primary text-sm font-semibold text-ink hover:bg-[#ff9a2e]"
+                >
+                  <Link href={CALENDAR_URL} target="_blank" rel="noopener noreferrer">
                     {t("cta.claim")}
                     <ArrowRight className="h-4 w-4 rtl:rotate-180" />
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               ) : (
                 <Button
                   size="lg"
                   disabled
-                  className="h-10 w-full gap-2 text-sm font-semibold"
+                  className="h-11 w-full gap-2 rounded-lg bg-white/[0.06] text-sm font-semibold text-white/60 disabled:opacity-100"
                 >
                   {t("cta.claim")}
                   <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                 </Button>
               )}
-              <p className="mt-2 text-center text-sm text-white/40">{t("cta.helper")}</p>
-              <p className="mt-1.5 text-center text-xs text-white/25">{t("output.trust")}</p>
+              <p className="mt-3 text-center text-sm text-white/65">{t("cta.helper")}</p>
+              <p className="mt-1.5 text-center text-xs text-white/55">{t("output.trust")}</p>
               <div className="mt-2 text-center">
                 <Link
                   href={`${basePath}/support`}
-                  className="text-sm text-primary/80 transition-colors hover:text-primary"
+                  className="focus-ring rounded-sm text-sm text-primary transition-colors hover:text-[#ffa94d]"
                 >
                   {t("cta.contactSales")}
                 </Link>
@@ -269,7 +270,7 @@ function AuditFormCard({
           })
         }}
         placeholder={placeholder}
-        className="h-10 border-white/10 bg-white/[0.03] text-white placeholder:text-white/20 focus:border-primary/50 ltr-content"
+        className="h-10 border-white/10 bg-white/[0.03] text-white placeholder:text-white/45 focus:border-primary/50 ltr-content"
         dir="ltr"
       />
     </div>
@@ -286,10 +287,10 @@ function AuditFormCard({
                   key={code}
                   type="button"
                   onClick={() => onCurrencyChange(code)}
-                  className={`rounded-full px-3 py-1.5 transition-colors ${
+                  className={`focus-ring rounded-full px-3 py-1.5 transition-colors ${
                     localCurrency === code
-                      ? "bg-primary text-white"
-                      : "text-white/40 hover:text-white"
+                      ? "bg-white text-ink"
+                      : "text-white/60 hover:text-white"
                   }`}
                 >
                   {code}
@@ -333,7 +334,7 @@ function AuditFormCard({
           <div className="space-y-4">
             <div>
               <div className="flex items-center justify-between gap-3">
-                <p className="text-xs font-medium uppercase tracking-widest text-primary/70">
+                <p className="text-xs font-medium uppercase tracking-[0.14em] text-white/60">
                   {t("output.label")}
                 </p>
                 <span className="rounded-full border border-primary/20 bg-primary/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary">
@@ -367,7 +368,7 @@ function AuditFormCard({
                   key={tile.label}
                   className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2.5"
                 >
-                  <p className="text-[10px] font-medium uppercase leading-snug tracking-wider text-white/35">
+                  <p className="text-[10px] font-medium uppercase leading-snug tracking-wider text-white/55">
                     {tile.label}
                   </p>
                   <p className="mt-1 text-sm font-bold tabular-nums text-white">{tile.value}</p>
@@ -377,7 +378,7 @@ function AuditFormCard({
           </div>
         ) : (
           <div className="flex min-h-[120px] flex-col justify-center rounded-2xl border border-dashed border-white/[0.08] bg-white/[0.015] px-5 py-5 text-center">
-            <p className="text-sm text-white/35">{t(`${mode}.emptyPrompt`)}</p>
+            <p className="text-sm text-white/60">{t(`${mode}.emptyPrompt`)}</p>
             <div className="mt-4 space-y-2 opacity-40">
               <div className="h-2 w-full rounded-full bg-white/10" />
               <div className="h-2 w-[70%] rounded-full bg-primary/25" />
@@ -405,8 +406,8 @@ function SpendBar({
   return (
     <div>
       <div className="mb-1 flex items-center justify-between gap-3">
-        <span className="text-xs text-white/40">{label}</span>
-        <span className={`text-xs font-semibold tabular-nums ${isPrimary ? "text-primary" : "text-white/55"}`}>
+        <span className="text-xs text-white/60">{label}</span>
+        <span className={`text-xs font-semibold tabular-nums ${isPrimary ? "text-primary" : "text-white/65"}`}>
           {value}
         </span>
       </div>

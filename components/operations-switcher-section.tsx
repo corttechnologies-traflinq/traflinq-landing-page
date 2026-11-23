@@ -4,7 +4,7 @@ import { useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { useTranslations } from "next-intl"
 import { Bus, Plane } from "lucide-react"
-import FadeContent from "@/components/FadeContent"
+import { SectionHeading } from "@/components/section-heading"
 
 const TABS = [
   { key: "commute", icon: Bus },
@@ -24,18 +24,13 @@ export function OperationsSwitcherSection() {
   ] as const
 
   return (
-    <section id="operations" className="py-24 sm:py-32 bg-[#080b14] border-t border-white/[0.04] overflow-hidden">
+    <section id="operations" className="scroll-mt-20 overflow-hidden border-t border-white/[0.05] bg-surface-raised py-24 sm:py-32">
       <div className="mx-auto max-w-5xl px-6 lg:px-8">
-        <FadeContent blur className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs text-primary/60 tracking-widest uppercase font-medium">{t("eyebrow")}</span>
-          <h2 className="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl leading-tight">
-            {t("title")}
-          </h2>
-        </FadeContent>
+        <SectionHeading eyebrow={t("eyebrow")} title={t("title")} className="mb-12" />
 
         <div
           role="tablist"
-          className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-2"
+          className="grid grid-cols-1 gap-2 rounded-2xl border border-white/[0.07] bg-black/20 p-1.5 sm:grid-cols-2"
         >
           {TABS.map(({ key, icon: Icon }) => {
             const selected = active === key
@@ -48,22 +43,22 @@ export function OperationsSwitcherSection() {
                 aria-selected={selected}
                 aria-controls={`ops-panel-${key}`}
                 onClick={() => setActive(key)}
-                className={`flex items-center gap-3 rounded-xl px-5 py-4 text-start transition-all duration-300 ${
+                className={`focus-ring flex items-center gap-3 rounded-xl px-5 py-4 text-start transition-colors duration-200 ${
                   selected
-                    ? "bg-primary text-white shadow-lg shadow-primary/20"
-                    : "text-white/50 hover:bg-white/[0.04] hover:text-white"
+                    ? "panel text-white"
+                    : "border border-transparent text-white/60 hover:bg-white/[0.03] hover:text-white"
                 }`}
               >
                 <span
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
-                    selected ? "bg-white/15" : "bg-primary/10 border border-primary/20"
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border transition-colors ${
+                    selected ? "border-primary/40 bg-primary/10" : "border-white/[0.08] bg-white/[0.03]"
                   }`}
                 >
-                  <Icon className={`h-5 w-5 ${selected ? "text-white" : "text-primary"}`} />
+                  <Icon className={`h-5 w-5 ${selected ? "text-primary" : "text-white/60"}`} />
                 </span>
                 <span>
-                  <span className="block text-sm font-bold sm:text-base">{t(`tabs.${key}.label`)}</span>
-                  <span className={`block text-xs ${selected ? "text-white/80" : "text-white/30"}`}>
+                  <span className="block text-sm font-semibold sm:text-base">{t(`tabs.${key}.label`)}</span>
+                  <span className={`block text-xs ${selected ? "text-white/65" : "text-white/50"}`}>
                     {t(`tabs.${key}.tag`)}
                   </span>
                 </span>
@@ -82,14 +77,14 @@ export function OperationsSwitcherSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.3 }}
-            className="mt-6 divide-y divide-white/[0.06] rounded-2xl border border-white/[0.07] bg-white/[0.025]"
+            className="panel mt-4 divide-y divide-white/[0.06] rounded-2xl"
           >
             {rows.map((row) => (
               <div key={row.key} className="grid gap-2 px-6 py-6 sm:grid-cols-[200px_1fr] sm:gap-8">
-                <p className="text-[11px] font-medium uppercase tracking-widest text-primary/60">{row.label}</p>
+                <p className="text-xs font-medium uppercase tracking-[0.14em] text-white/55">{row.label}</p>
                 <p
                   className={`leading-7 ${
-                    row.key === "dimension" ? "text-lg font-semibold text-white" : "text-sm text-white/50"
+                    row.key === "dimension" ? "text-lg font-semibold text-white" : "text-[15px] text-white/70"
                   }`}
                 >
                   {t(`tabs.${active}.${row.key}`)}

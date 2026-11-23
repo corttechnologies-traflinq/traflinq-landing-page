@@ -271,9 +271,11 @@ function IsometricMap() {
         <span>{t("liveMap")}</span>
         {/* Toggle Switch */}
         <button
+          type="button"
           onClick={handleSwitch}
           disabled={transitioning}
-          className="flex items-center gap-1 rounded-full p-0.5 cursor-pointer select-none transition-all duration-300"
+          aria-pressed={!isBefore}
+          className="focus-ring flex items-center gap-1 rounded-full p-0.5 cursor-pointer select-none transition-all duration-300"
           style={{
             background: "rgba(255,255,255,0.06)",
             border: "1px solid rgba(255,255,255,0.10)",
@@ -539,102 +541,77 @@ export function HeroSection() {
   const pathname = usePathname()
   const basePath = pathname === "/sa" || pathname.startsWith("/sa/") ? "/sa" : ""
 
+  const proof = t.raw("proof.items") as { value: string; label: string }[]
+
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center pt-16 sm:pt-20 overflow-hidden bg-[#080b14]"
+      className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-surface pt-16 sm:pt-20"
     >
-      {/* Background */}
+      {/* Background: faint grid fading out at the edges + one warm glow */}
       <div className="absolute inset-0 -z-10 pointer-events-none">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:4rem_4rem]" />
-        <div className="perf-blur absolute top-1/3 end-1/4 w-[300px] sm:w-[700px] h-[300px] sm:h-[700px] bg-[#fe8503]/6 rounded-full blur-[100px] sm:blur-[140px]" />
-        <div className="perf-blur absolute bottom-0 start-1/5 w-[250px] sm:w-[500px] h-[250px] sm:h-[500px] bg-orange-900/5 rounded-full blur-[80px] sm:blur-[120px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,black,transparent)]" />
+        <div className="perf-blur absolute top-1/3 end-1/4 w-[300px] sm:w-[640px] h-[300px] sm:h-[640px] bg-primary/[0.07] rounded-full blur-[100px] sm:blur-[140px]" />
       </div>
 
-      <div className="mx-auto max-w-7xl px-6 lg:px-8 py-16 sm:py-32 w-full">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div className="mx-auto w-full max-w-7xl px-6 pb-12 pt-12 sm:pb-16 sm:pt-20 lg:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
 
           {/* Left: Copy */}
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: "easeOut" }}
-          >
-            <motion.div
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="mb-8"
-            >
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#fe8503]/20 bg-[#fe8503]/5 px-4 py-1.5 text-xs text-[#fe8503]/80 tracking-widest uppercase font-medium">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#fe8503] animate-pulse" />
-                {t("badge")}
+          <div>
+            <p className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] py-1.5 ps-3 pe-4 text-xs font-medium tracking-wide text-white/75">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-primary opacity-60 motion-safe:animate-ping" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
               </span>
-            </motion.div>
+              {t("badge")}
+            </p>
 
-            <motion.h1
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="text-[2.5rem] sm:text-6xl lg:text-[4.25rem] font-bold tracking-tight text-white leading-[1.1] sm:leading-[1.05]"
-            >
+            <h1 className="mt-8 text-balance text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.04em] text-white sm:text-6xl lg:text-[4.1rem]">
               {t("titleLine1")}{" "}
-              <span className="text-[#fe8503]">{t("titleHighlight")}</span>
-            </motion.h1>
+              <span className="text-primary">{t("titleHighlight")}</span>
+            </h1>
 
-            <motion.div
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.3 }}
-              className="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-2 text-lg sm:text-xl font-semibold text-white/70"
-            >
+            <div className="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-lg font-medium text-white/65 sm:text-xl">
               <span>{t("rotatingPrefix")}</span>
               <RotatingText
                 texts={t.raw("rotatingWords") as string[]}
                 splitBy="words"
                 auto={!prefersReducedMotion}
                 rotationInterval={2400}
-                mainClassName="overflow-hidden rounded-lg border border-[#fe8503]/25 bg-[#fe8503]/10 px-3 py-1 text-[#fe8503]"
+                mainClassName="overflow-hidden font-semibold text-white"
                 splitLevelClassName="overflow-hidden"
               />
-            </motion.div>
+            </div>
 
-            <motion.p
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.35 }}
-              className="mt-6 text-lg leading-8 text-white/45 max-w-xl"
-            >
+            <p className="mt-6 max-w-xl text-pretty text-base leading-7 text-white/65 sm:text-lg sm:leading-8">
               {t("description")}
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.5 }}
-              className="mt-10 sm:mt-12 flex flex-col sm:flex-row items-center sm:items-start gap-4"
-            >
-              <Link href={CALENDAR_URL} target="_blank" rel="noopener noreferrer">
-                <Button
-                  size="lg"
-                  className="bg-[#fe8503] text-white hover:bg-[#fe8503]/90 px-8 gap-2 shadow-lg shadow-[#fe8503]/20 text-sm tracking-wide"
-                >
+            <div className="mt-10 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+              <Button
+                size="lg"
+                asChild
+                className="h-12 gap-2 rounded-lg bg-primary px-7 text-sm font-semibold text-ink shadow-[0_8px_30px_-8px_rgba(254,133,3,0.55)] hover:bg-[#ff9a2e] focus-visible:ring-primary/60"
+              >
+                <Link href={CALENDAR_URL} target="_blank" rel="noopener noreferrer">
                   {tCommon("actions.requestEnterpriseDemo")}
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
-              <Link href={`${basePath}/explore`}>
-                <Button
-                  size="lg"
-                  variant="ghost"
-                  className="text-white/50 hover:text-white hover:bg-white/5 gap-1.5 px-6 text-sm tracking-wide"
-                >
+                  <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                </Link>
+              </Button>
+              <Button
+                size="lg"
+                variant="ghost"
+                asChild
+                className="h-12 gap-1.5 rounded-lg border border-white/12 px-6 text-sm font-medium text-white/85 hover:border-white/25 hover:bg-white/[0.05] hover:text-white"
+              >
+                <Link href={`${basePath}/explore`}>
                   {tCommon("actions.explorePlatform")}
-                  <ChevronRight className="h-4 w-4" />
-                </Button>
-              </Link>
-            </motion.div>
-          </motion.div>
+                  <ChevronRight className="h-4 w-4 rtl:rotate-180" />
+                </Link>
+              </Button>
+            </div>
+          </div>
 
           {/* Right: Isometric Map */}
           <motion.div
@@ -643,10 +620,26 @@ export function HeroSection() {
             transition={{ duration: 1.1, delay: 0.3, ease: "easeOut" }}
             className="relative"
           >
-            <div className="absolute -inset-6 bg-[#fe8503]/6 rounded-3xl blur-3xl" />
+            <div className="absolute -inset-6 bg-primary/[0.05] rounded-3xl blur-3xl" />
             <IsometricMap />
           </motion.div>
 
+        </div>
+
+        {/* Proof strip */}
+        <div className="mt-16 border-t border-white/[0.08] pt-8 sm:mt-20">
+          <p className="sr-only">{t("proof.label")}</p>
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+            {proof.map((item) => (
+              <div key={item.label} className="lg:border-s lg:border-white/[0.08] lg:ps-6 lg:first:border-s-0 lg:first:ps-0">
+                <dt className="sr-only">{item.label}</dt>
+                <dd>
+                  <span className="block text-3xl font-semibold tabular-nums tracking-[-0.03em] text-white ltr-content">{item.value}</span>
+                  <span className="mt-1.5 block text-sm leading-6 text-white/60">{item.label}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

@@ -1,11 +1,10 @@
 "use client"
 
-import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { ArrowRight } from "lucide-react"
-import { motion } from "framer-motion"
 import Link from "next/link"
 import { useTranslations } from "next-intl"
+import FadeContent from "@/components/FadeContent"
 
 const CALENDAR_URL = "https://calendar.app.google/qeHQgMANfWNr77yz6"
 
@@ -14,45 +13,28 @@ export function CTASection() {
   const tCommon = useTranslations("common")
 
   return (
-    <section className="relative py-32 overflow-hidden bg-[#080b14] border-t border-white/[0.04]">
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
-        <Image
-          src="/traflinq_dark_no_tagline-Photoroom.png"
-          alt=""
-          aria-hidden="true"
-          width={600}
-          height={200}
-          className="w-[600px] max-w-full h-auto opacity-[0.025] grayscale"
-          style={{ height: "auto" }}
-        />
-      </div>
+    <section className="border-t border-white/[0.05] bg-surface-raised px-6 py-24 sm:py-32 lg:px-8">
+      <FadeContent className="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-white/[0.08] bg-surface px-6 py-20 text-center shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] sm:px-16 sm:py-24">
+        {/* Warm light from the top edge + faint grid */}
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
+          <div className="absolute start-1/2 top-0 h-[320px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/[0.12] blur-[100px] rtl:translate-x-1/2" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_60%_70%_at_50%_0%,black,transparent)]" />
+        </div>
 
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 start-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-primary/4 rounded-full blur-[120px]" />
-      </div>
-
-      <div className="relative mx-auto max-w-4xl px-6 lg:px-8 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-        >
-          <p className="text-xs text-primary/50 tracking-widest uppercase font-medium mb-6">
-            {t("eyebrow")}
-          </p>
-          <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.08]">
-            {t("title")}{" "}
-            <span className="text-white/40">{t("titleMuted")}</span>
+        <div className="relative">
+          <p className="eyebrow">{t("eyebrow")}</p>
+          <h2 className="mx-auto mt-6 max-w-3xl text-balance text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl">
+            {t("title")} <span className="text-white/55">{t("titleMuted")}</span>
           </h2>
-          <p className="mt-8 text-lg text-white/35 max-w-xl mx-auto leading-8">
+          <p className="mx-auto mt-6 max-w-xl text-pretty text-base leading-7 text-white/65 sm:text-lg sm:leading-8">
             {t("description")}
           </p>
-          <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="mt-10 flex justify-center">
             <Button
               size="lg"
-              className="bg-primary text-white hover:bg-primary/90 px-10 gap-2.5 shadow-xl shadow-primary/20 text-sm tracking-wide"
               asChild
+              className="h-12 gap-2 rounded-lg bg-primary px-8 text-sm font-semibold text-ink shadow-[0_8px_30px_-8px_rgba(254,133,3,0.55)] hover:bg-[#ff9a2e] focus-visible:ring-primary/60"
             >
               <Link href={CALENDAR_URL} target="_blank" rel="noopener noreferrer">
                 {tCommon("actions.scheduleEnterpriseDemo")}
@@ -60,8 +42,8 @@ export function CTASection() {
               </Link>
             </Button>
           </div>
-        </motion.div>
-      </div>
+        </div>
+      </FadeContent>
     </section>
   )
 }

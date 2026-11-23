@@ -38,7 +38,28 @@
         "rail journey",
         "bus ride",
         "fleet ride"
-      ]
+      ],
+      "proof": {
+        "label": "Built for enterprise mobility",
+        "items": [
+          {
+            "value": "40+",
+            "label": "Fleets operating in Karachi & Lahore"
+          },
+          {
+            "value": "4",
+            "label": "Transport modes in one search"
+          },
+          {
+            "value": "2",
+            "label": "Operations — daily commute & business travel"
+          },
+          {
+            "value": "1",
+            "label": "Audit trail for every approval & invoice"
+          }
+        ]
+      }
     },
     "operations": {
       "eyebrow": "Operations Dimension",

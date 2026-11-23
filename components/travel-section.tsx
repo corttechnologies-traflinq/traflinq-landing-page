@@ -1,9 +1,8 @@
 "use client"
 
-import { motion } from "framer-motion"
 import { useTranslations } from "next-intl"
-import SpotlightCard from "@/components/SpotlightCard"
 import FadeContent from "@/components/FadeContent"
+import { SectionHeading } from "@/components/section-heading"
 import {
   BarChart3,
   BellRing,
@@ -51,63 +50,45 @@ export function TravelSection() {
   const t = useTranslations("landing.travel")
 
   return (
-    <section id="travel" className="relative py-24 sm:py-32 bg-[#080b14] border-t border-white/[0.04] overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 start-1/2 -translate-x-1/2 w-[700px] h-[320px] bg-primary/5 rounded-full blur-[120px]" />
-      </div>
-
+    <section id="travel" className="relative scroll-mt-20 overflow-hidden border-t border-white/[0.05] bg-surface-raised py-24 sm:py-32">
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-        <FadeContent blur className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-xs text-primary/60 tracking-widest uppercase font-medium">{t("eyebrow")}</span>
-          <h2 className="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl leading-tight">
-            {t("title")}
-          </h2>
-        </FadeContent>
+        <SectionHeading eyebrow={t("eyebrow")} title={t("title")} className="mb-16" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Open three-column layout: role columns separated by hairlines instead of boxed cards */}
+        <div className="grid gap-y-14 border-t border-white/[0.08] lg:grid-cols-3">
           {groups.map((group, gi) => (
-            <motion.div
+            <FadeContent
               key={group.key}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.8, delay: gi * 0.15, ease: [0.21, 0.45, 0.32, 0.9] }}
+              delay={gi * 90}
+              className="pt-10 lg:px-10 lg:first:ps-0 lg:last:pe-0 lg:[&:not(:first-child)]:border-s lg:[&:not(:first-child)]:border-white/[0.08]"
             >
-              <SpotlightCard
-                spotlightColor="rgba(254, 133, 3, 0.16)"
-                className="h-full rounded-2xl border border-white/[0.07] bg-white/[0.025] p-8 hover:border-primary/30 hover:bg-white/[0.04] transition-all duration-500"
-              >
-              <div className="relative z-10">
-              <span className="text-[11px] text-primary/60 tracking-widest uppercase font-medium">
+              <p className="text-xs font-medium uppercase tracking-[0.14em] text-primary">
                 {t(`groups.${group.key}.label`)}
-              </span>
-              <h3 className="mt-2 text-xl font-bold text-white leading-snug">
+              </p>
+              <h3 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-white">
                 {t(`groups.${group.key}.title`)}
               </h3>
 
-              <div className="mt-8 space-y-6">
+              <ul className="mt-8 space-y-7">
                 {group.items.map((item) => (
-                  <div key={item.key} className="flex gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 border border-primary/20">
-                      <item.icon className="h-5 w-5 text-primary" />
+                  <li key={item.key} className="flex gap-4">
+                    <div className="icon-tile h-10 w-10">
+                      <item.icon className="h-[18px] w-[18px]" aria-hidden="true" />
                     </div>
                     <div>
                       <h4 className="text-base font-semibold text-white">
                         {t(`groups.${group.key}.items.${item.key}.title`)}
                       </h4>
-                      <p className="mt-1 text-sm text-white/40 leading-6">
+                      <p className="mt-1.5 text-[15px] leading-6 text-white/65">
                         {t(`groups.${group.key}.items.${item.key}.description`)}
                       </p>
                     </div>
-                  </div>
+                  </li>
                 ))}
-              </div>
-              </div>
-              </SpotlightCard>
-            </motion.div>
+              </ul>
+            </FadeContent>
           ))}
         </div>
-
       </div>
     </section>
   )

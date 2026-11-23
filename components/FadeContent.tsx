@@ -1,108 +1,75 @@
 'use client';
 
 import * as React from 'react';
-import { useRef, useEffect } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
+import { useEffect, useRef, useState } from 'react';
 
 interface FadeContentProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
-  container?: Element | string | null;
+  /** Kept for API compatibility; blur-in is intentionally no longer applied. */
   blur?: boolean;
+  /** Duration in ms (values <= 10 are treated as seconds). */
   duration?: number;
-  ease?: string;
+  /** Delay in ms (values <= 10 are treated as seconds). */
   delay?: number;
+  /** Fraction of the element that must be visible before revealing. */
   threshold?: number;
-  initialOpacity?: number;
-  disappearAfter?: number;
-  disappearDuration?: number;
-  disappearEase?: string;
-  onComplete?: () => void;
-  onDisappearanceComplete?: () => void;
 }
 
+const toMs = (v: number) => (v > 10 ? v : v * 1000);
+
+/**
+ * Lightweight reveal: opacity + short rise, triggered by IntersectionObserver.
+ * IntersectionObserver (unlike precomputed scroll offsets) stays correct when
+ * code-split sections above it load late and shift the layout.
+ */
 const FadeContent: React.FC<FadeContentProps> = ({
   children,
-  container,
-  blur = false,
-  duration = 1000,
-  ease = 'power2.out',
+  blur: _blur,
+  duration = 700,
   delay = 0,
   threshold = 0.1,
-  initialOpacity = 0,
-  disappearAfter = 0,
-  disappearDuration = 0.5,
-  disappearEase = 'power2.in',
-  onComplete,
-  onDisappearanceComplete,
   className = '',
+  style,
   ...props
 }) => {
   const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-
-    let scrollerTarget: Element | string | null = container || document.getElementById('snap-main-container') || null;
-
-    if (typeof scrollerTarget === 'string') {
-      scrollerTarget = document.querySelector(scrollerTarget);
+    if (
+      typeof IntersectionObserver === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setVisible(true);
+      return;
     }
-
-    const startPct = (1 - threshold) * 100;
-    const getSeconds = (val: number) => (val > 10 ? val / 1000 : val);
-
-    gsap.set(el, {
-      autoAlpha: initialOpacity,
-      filter: blur ? 'blur(10px)' : 'blur(0px)',
-      willChange: 'opacity, filter, transform'
-    });
-
-    const tl = gsap.timeline({
-      paused: true,
-      delay: getSeconds(delay),
-      onComplete: () => {
-        if (onComplete) onComplete();
-        if (disappearAfter > 0) {
-          gsap.to(el, {
-            autoAlpha: initialOpacity,
-            filter: blur ? 'blur(10px)' : 'blur(0px)',
-            delay: getSeconds(disappearAfter),
-            duration: getSeconds(disappearDuration),
-            ease: disappearEase,
-            onComplete: () => onDisappearanceComplete?.()
-          });
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          io.disconnect();
         }
-      }
-    });
-
-    tl.to(el, {
-      autoAlpha: 1,
-      filter: 'blur(0px)',
-      duration: getSeconds(duration),
-      ease: ease
-    });
-
-    const st = ScrollTrigger.create({
-      trigger: el,
-      scroller: scrollerTarget || window,
-      start: `top ${startPct}%`,
-      once: true,
-      onEnter: () => tl.play()
-    });
-
-    return () => {
-      st.kill();
-      tl.kill();
-      gsap.killTweensOf(el);
-    };
-  }, []);
+      },
+      { threshold, rootMargin: '0px 0px -40px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [threshold]);
 
   return (
-    <div ref={ref} className={className} {...props}>
+    <div
+      ref={ref}
+      className={className}
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: visible ? 'none' : 'translateY(16px)',
+        transition: `opacity ${toMs(duration)}ms cubic-bezier(0.22, 1, 0.36, 1) ${toMs(delay)}ms, transform ${toMs(duration)}ms cubic-bezier(0.22, 1, 0.36, 1) ${toMs(delay)}ms`,
+        ...style,
+      }}
+      {...props}
+    >
       {children}
     </div>
   );
