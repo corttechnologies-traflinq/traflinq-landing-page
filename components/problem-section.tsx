@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Database, DollarSign, TrendingUp } from "lucide-react"
+import { Database, DollarSign, TrendingUp } from "@/components/icons"
 import { useTranslations } from "next-intl"
 
 export function ProblemSection() {
@@ -26,7 +26,7 @@ export function ProblemSection() {
   ]
 
   return (
-    <section className="py-24 sm:py-32 bg-[#080b14] overflow-hidden border-t border-white/[0.04]">
+    <section className="py-24 sm:py-32 bg-background overflow-hidden border-t border-border">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
@@ -36,11 +36,10 @@ export function ProblemSection() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7, ease: "easeOut" }}
           >
-            <span className="text-xs text-primary/60 tracking-widest uppercase font-medium">{t("eyebrow")}</span>
-            <h2 className="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl leading-tight">
+            <h2 className="mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl leading-tight">
               {t("title")}
             </h2>
-            <p className="mt-6 text-lg leading-8 text-white/45">
+            <p className="mt-6 text-lg leading-8 text-muted-foreground">
               {t("description")}
             </p>
 
@@ -54,12 +53,12 @@ export function ProblemSection() {
                   transition={{ duration: 0.5, delay: 0.1 + i * 0.12 }}
                   className="flex items-start gap-4"
                 >
-                  <div className="mt-0.5 h-11 w-11 shrink-0 rounded-xl flex items-center justify-center bg-primary/10 border border-primary/20">
-                    <item.icon className="h-5 w-5 text-primary" />
+                  <div className="mt-0.5 h-11 w-11 shrink-0 rounded-xl flex items-center justify-center bg-brand/10 border border-brand/20">
+                    <item.icon className="h-5 w-5 text-brand-ink" />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-white">{item.label}</p>
-                    <p className="text-sm text-white/40 mt-0.5">{item.desc}</p>
+                    <p className="text-sm font-semibold text-foreground">{item.label}</p>
+                    <p className="text-sm text-muted-foreground mt-0.5">{item.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -73,8 +72,8 @@ export function ProblemSection() {
             transition={{ duration: 0.7, ease: "easeOut", delay: 0.15 }}
             className="relative"
           >
-            <div className="absolute -inset-8 bg-primary/3 rounded-3xl blur-3xl" />
-            <div className="relative rounded-2xl border border-white/[0.06] bg-white/[0.02] p-8 overflow-hidden">
+            <div className="absolute -inset-8 bg-brand/3 rounded-2xl blur-3xl" />
+            <div className="relative rounded-2xl border border-border bg-card p-8 overflow-hidden">
               <svg viewBox="0 0 560 360" className="w-full">
                 <defs>
                   <filter id="nodeGlow">
@@ -133,7 +132,7 @@ export function ProblemSection() {
 
                 <motion.line
                   x1="240" y1="180" x2="530" y2="180"
-                  stroke="#fe8503"
+                  stroke="#e8692e"
                   strokeWidth="2.5"
                   filter="url(#lineGlow)"
                   initial={{ pathLength: 0, opacity: 0 }}
@@ -152,7 +151,7 @@ export function ProblemSection() {
                   <motion.line
                     key={`conv-${i}`}
                     x1={ln.x1} y1={ln.y1} x2={ln.x2} y2={ln.y2}
-                    stroke="rgba(254,133,3,0.25)"
+                    stroke="rgba(232,105,46,0.25)"
                     strokeWidth="1"
                     initial={{ pathLength: 0 }}
                     whileInView={{ pathLength: 1 }}
@@ -165,7 +164,7 @@ export function ProblemSection() {
                   <motion.circle
                     key={`uni-${i}`}
                     cx={cx} cy={180} r={i === 4 ? 9 : 5}
-                    fill={i === 4 ? "#fe8503" : "rgba(254,133,3,0.5)"}
+                    fill={i === 4 ? "#e8692e" : "rgba(232,105,46,0.5)"}
                     filter="url(#nodeGlow)"
                     initial={{ opacity: 0, scale: 0 }}
                     whileInView={{ opacity: 1, scale: 1 }}
@@ -174,13 +173,13 @@ export function ProblemSection() {
                   />
                 ))}
 
-                <text x="385" y="345" textAnchor="middle" fill="rgba(254,133,3,0.4)" fontSize="11" fontFamily="monospace" letterSpacing="2">{t("viz.unified")}</text>
+                <text x="385" y="345" textAnchor="middle" fill="rgba(232,105,46,0.4)" fontSize="11" fontFamily="monospace" letterSpacing="2">{t("viz.unified")}</text>
               </svg>
 
               <div className="mt-4 flex items-center justify-between px-2">
-                <span className="text-[10px] text-white/20 tracking-widest uppercase">{t("viz.beforeTraflinq")}</span>
-                <div className="h-px flex-1 mx-6 bg-white/[0.05]" />
-                <span className="text-[10px] text-primary/40 tracking-widest uppercase">{t("viz.afterTraflinq")}</span>
+                <span className="text-[11px] text-muted-foreground">{t("viz.beforeTraflinq")}</span>
+                <div className="h-px flex-1 mx-6 bg-subtle" />
+                <span className="text-[11px] text-brand-ink">{t("viz.afterTraflinq")}</span>
               </div>
             </div>
           </motion.div>

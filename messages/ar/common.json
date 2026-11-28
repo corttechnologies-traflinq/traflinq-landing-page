@@ -16,7 +16,9 @@
     },
     "misc": {
       "toggleMenu": "فتح/إغلاق القائمة",
-      "brandAlt": "ترافلينك"
+      "brandAlt": "ترافلينك",
+      "switchToLight": "التبديل إلى الوضع الفاتح",
+      "switchToDark": "التبديل إلى الوضع الداكن"
     },
     "validation": {
       "phoneRequired": "رقم الهاتف مطلوب",

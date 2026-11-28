@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { ArrowRight, Calendar, Play, MonitorPlay } from "lucide-react"
+import { ArrowRight, Calendar, Play, MonitorPlay } from "@/components/icons"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
@@ -17,7 +17,7 @@ const actions = [
     cta: "Book a Demo",
     href: CALENDAR_URL,
     external: true,
-    accent: "#fe8503",
+    accent: "#e8692e",
   },
   {
     icon: Calendar,
@@ -28,7 +28,7 @@ const actions = [
     cta: "Fill in the Form",
     href: "/request-briefing",
     external: false,
-    accent: "#a78bfa",
+    accent: "#b072e0",
   },
 ]
 
@@ -45,7 +45,7 @@ export function PlatformSection() {
   return (
     <section
       id="platform"
-      className="py-24 sm:py-32 bg-[#080b14] border-t border-white/[0.04] overflow-hidden"
+      className="py-24 sm:py-32 bg-background border-t border-border overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Header */}
@@ -56,13 +56,10 @@ export function PlatformSection() {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="mb-16"
         >
-          <span className="text-xs text-primary/60 tracking-widest uppercase font-medium">
-            Get Started
-          </span>
-          <h2 className="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl leading-tight max-w-2xl">
+          <h2 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl leading-tight max-w-2xl">
             Your next step with Traflinq.
           </h2>
-          <p className="mt-4 text-base text-white/35 max-w-xl leading-relaxed">
+          <p className="mt-4 text-base text-muted-foreground max-w-xl leading-relaxed">
             Choose how you want to engage — book time directly, or explore the platform on your own terms.
           </p>
         </motion.div>
@@ -80,7 +77,7 @@ export function PlatformSection() {
               <Link
                 href={item.href}
                 {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="group flex flex-col h-full rounded-2xl border border-white/[0.07] bg-white/[0.02] p-8 hover:border-white/15 hover:bg-white/[0.04] transition-all duration-300"
+                className="group flex flex-col h-full rounded-2xl border border-border bg-card p-8 hover:border-line-strong hover:bg-subtle transition-all duration-300"
               >
                 <div
                   className="mb-6 inline-flex h-11 w-11 items-center justify-center rounded-xl"
@@ -90,15 +87,15 @@ export function PlatformSection() {
                 </div>
 
                 <span
-                  className="mb-3 text-[10px] font-bold uppercase tracking-widest"
+                  className="mb-3 text-[11px] font-medium"
                   style={{ color: `${item.accent}99` }}
                 >
                   {item.badge}
                 </span>
-                <h3 className="text-lg font-bold text-white tracking-tight leading-snug">
+                <h3 className="text-lg font-bold text-foreground tracking-tight leading-snug">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-sm text-white/40 leading-relaxed flex-1">
+                <p className="mt-3 text-sm text-muted-foreground leading-relaxed flex-1">
                   {item.description}
                 </p>
 
@@ -119,42 +116,41 @@ export function PlatformSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.24, ease: [0.21, 0.45, 0.32, 0.9] }}
-            className="flex flex-col rounded-2xl border border-white/[0.07] bg-white/[0.02] overflow-hidden hover:border-white/15 transition-all duration-300"
+            className="flex flex-col rounded-2xl border border-border bg-card overflow-hidden hover:border-line-strong transition-all duration-300"
           >
             {/* Video Placeholder */}
-            <div className="relative flex-1 min-h-[180px] bg-[#0c0f1a] flex items-center justify-center group cursor-pointer">
+            <div className="dark relative flex-1 min-h-[180px] bg-[#111111] flex items-center justify-center group cursor-pointer">
               {/* Glow */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent pointer-events-none" />
 
               {/* Animated ring */}
               <div className="relative z-10 flex flex-col items-center gap-3">
-                <div className="relative h-16 w-16 flex items-center justify-center rounded-full border border-primary/30 bg-primary/10 group-hover:bg-primary/20 transition-colors">
-                  <div className="absolute inset-0 rounded-full border border-primary/20 animate-ping opacity-40" />
-                  <Play className="h-7 w-7 text-primary fill-primary ml-1" />
+                <div className="relative h-16 w-16 flex items-center justify-center rounded-full border border-brand/30 bg-brand/10 group-hover:bg-brand/20 transition-colors">
+                  <div className="absolute inset-0 rounded-full border border-brand/20 animate-ping opacity-40" />
+                  <Play className="h-7 w-7 text-brand-ink fill-brand ml-1" />
                 </div>
-                <span className="text-[11px] font-bold text-white/40 uppercase tracking-widest">
+                <span className="text-[11px] font-medium text-muted-foreground">
                   90-sec Platform Walkthrough
                 </span>
               </div>
 
               {/* Coming soon badge */}
-              <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[9px] font-bold uppercase tracking-widest text-white/30">
+              <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-subtle border border-border text-[11px] font-medium text-muted-foreground">
                 Video Coming Soon
               </div>
             </div>
 
             {/* Card body */}
-            <div className="p-8 pt-6 border-t border-white/[0.05]">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-primary/60">
+            <div className="p-8 pt-6 border-t border-border">
+              <span className="text-[11px] font-medium text-brand-ink">
                 Product Experience
               </span>
-              <h3 className="mt-3 text-lg font-bold text-white tracking-tight leading-snug">
+              <h3 className="mt-3 text-lg font-bold text-foreground tracking-tight leading-snug">
                 Explore the Platform
               </h3>
-              <p className="mt-3 text-sm text-white/40 leading-relaxed">
+              <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
                 A crisp, 90-second walkthrough of the AI-driven fleet management dashboard — live route optimisation, telemetry, and cost intelligence in action.
               </p>
-              <p className="mt-3 text-xs text-white/20 leading-relaxed italic">
+              <p className="mt-3 text-xs text-muted-foreground leading-relaxed italic">
                 Interactive click-through demo available upon enterprise onboarding.
               </p>
             </div>

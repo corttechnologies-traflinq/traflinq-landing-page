@@ -15,14 +15,14 @@ export default function OpengraphImage() {
           flexDirection: 'column',
           justifyContent: 'center',
           padding: '0 96px',
-          background: 'linear-gradient(135deg, #080b14 0%, #11162a 100%)',
+          background: 'linear-gradient(135deg, #0b0b0b 0%, #11162a 100%)',
           color: '#ffffff',
         }}
       >
-        <div style={{ display: 'flex', fontSize: 34, fontWeight: 700, color: '#fe8503', letterSpacing: 2 }}>TRAFLINQ</div>
+        <div style={{ display: 'flex', fontSize: 34, fontWeight: 700, color: '#e8692e', letterSpacing: 2 }}>TRAFLINQ</div>
         <div style={{ display: 'flex', flexDirection: 'column', marginTop: 28, fontSize: 80, fontWeight: 800, lineHeight: 1.05 }}>
           <span>One Platform.</span>
-          <span style={{ color: '#fe8503' }}>Every Employee Moves.</span>
+          <span style={{ color: '#e8692e' }}>Every Employee Moves.</span>
         </div>
         <div style={{ display: 'flex', marginTop: 36, fontSize: 30, color: 'rgba(255,255,255,0.6)' }}>
           Employee transport &amp; corporate travel, orchestrated.

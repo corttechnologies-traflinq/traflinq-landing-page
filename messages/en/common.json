@@ -16,7 +16,9 @@
     },
     "misc": {
       "toggleMenu": "Toggle menu",
-      "brandAlt": "Traflinq"
+      "brandAlt": "Traflinq",
+      "switchToLight": "Switch to light theme",
+      "switchToDark": "Switch to dark theme"
     },
     "validation": {
       "phoneRequired": "Phone number is required",

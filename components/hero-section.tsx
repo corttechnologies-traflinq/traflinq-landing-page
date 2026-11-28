@@ -1,7 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { ArrowRight, ChevronRight } from "lucide-react"
+import { ArrowRight, ChevronRight } from "@/components/icons"
 import { motion, useAnimationFrame, useInView, useReducedMotion } from "framer-motion"
 import { useRef, useState, useCallback, useEffect, forwardRef } from "react"
 import Link from "next/link"
@@ -133,9 +133,9 @@ const LONG_C: Waypoint[] = [
 
 // ─── Car color palette ────────────────────────────────────────────────────────
 const CAR_COLORS = [
-  { body: "#fe8503", top: "#ffa040", head: "#fff5cc" }, // Zone A – orange
-  { body: "#22d3ee", top: "#67e8f9", head: "#e0f9ff" }, // Zone B – cyan
-  { body: "#a78bfa", top: "#c4b5fd", head: "#f0ebff" }, // Zone C – violet
+  { body: "#e8692e", top: "#f2905f", head: "#fdeee5" }, // Zone A – orange
+  { body: "#7d8cf5", top: "#a3adfa", head: "#eff1fe" }, // Zone B – cyan
+  { body: "#b072e0", top: "#cfa6f2", head: "#f6effc" }, // Zone C – violet
 ]
 
 function getCarOpacity(t: number) {
@@ -162,15 +162,15 @@ const Car = forwardRef<SVGGElement, CarProps>(function Car({ waypoints, progress
       opacity={op}
     >
       <ellipse cx="0" cy="8" rx="11" ry="3.5" fill="#000" opacity="0.28" />
-      <polygon points="-10,4 10,4 10,-2 -10,-2" fill="#1a0a00" opacity="0.85" />
+      <polygon points="-10,4 10,4 10,-2 -10,-2" fill="#1c1c1c" opacity="0.85" />
       <polygon points="10,4 14,2 14,-4 10,-2" fill={color.body} opacity="0.95" />
       <polygon points="-10,-2 10,-2 14,-4 -6,-4" fill={color.top} />
       <polygon points="-2,-2 6,-2 8,-4 0,-4" fill="#0a1a2a" opacity="0.85" />
       <circle cx="12" cy="0" r="1.8" fill={color.head} opacity="0.95" />
-      <circle cx="-6" cy="5" r="2.5" fill="#080c1c" />
-      <circle cx="-6" cy="5" r="1.2" fill="#2a2840" />
-      <circle cx="7" cy="5" r="2.5" fill="#080c1c" />
-      <circle cx="7" cy="5" r="1.2" fill="#2a2840" />
+      <circle cx="-6" cy="5" r="2.5" fill="#0b0b0b" />
+      <circle cx="-6" cy="5" r="1.2" fill="#2a2a2a" />
+      <circle cx="7" cy="5" r="2.5" fill="#0b0b0b" />
+      <circle cx="7" cy="5" r="1.2" fill="#2a2a2a" />
     </g>
   )
 })
@@ -186,8 +186,8 @@ function Road({ waypoints, color, opacity = 1 }: RoadProps) {
   const d = pathToD(waypoints)
   return (
     <g opacity={opacity} pointerEvents="none">
-      <path d={d} stroke="#0d0b04" strokeWidth="20" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d={d} stroke="#1a1508" strokeWidth="14" fill="none" strokeLinecap="round" strokeLinejoin="round" opacity="0.9" />
+      <path d={d} stroke="#111111" strokeWidth="20" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} stroke="#1a1a1a" strokeWidth="14" fill="none" strokeLinecap="round" strokeLinejoin="round" opacity="0.9" />
       <path d={d} stroke={color} strokeWidth="5" fill="none" opacity="0.12" strokeLinecap="round" strokeLinejoin="round" />
       <path d={d} stroke={color} strokeWidth="1.5" strokeDasharray="5 8" strokeLinecap="round" fill="none" opacity="0.7" strokeLinejoin="round" />
     </g>
@@ -248,10 +248,11 @@ function IsometricMap() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full aspect-[530/560] lg:aspect-auto lg:h-[600px] min-h-[320px] sm:min-h-[500px] rounded-3xl border overflow-hidden [transform:translateZ(0)]"
+      className="dark relative w-full aspect-[530/560] lg:aspect-auto lg:h-[600px] min-h-[320px] sm:min-h-[500px] rounded-2xl border overflow-hidden [transform:translateZ(0)]"
+      // A night-time map in both themes: its own dark ground, hairline edge (Traflinq design system).
       style={{
-        background: "radial-gradient(at 50% 30%, rgba(254,133,3,0.15) 0%, #080b14 70%)",
-        borderColor: "rgba(255,255,255,0.06)",
+        background: "#111111",
+        borderColor: "rgba(255,255,255,0.08)",
       }}
     >
       {/* Grid lines background */}
@@ -267,7 +268,7 @@ function IsometricMap() {
       </svg>
 
       {/* Top bar */}
-      <div className="absolute top-4 start-4 end-4 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-white/90 z-10">
+      <div className="absolute top-4 start-4 end-4 flex items-center justify-between text-[11px] font-medium text-foreground z-10">
         <span>{t("liveMap")}</span>
         {/* Toggle Switch */}
         <button
@@ -283,18 +284,18 @@ function IsometricMap() {
           }}
         >
           <div
-            className="px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-[0.12em] transition-all duration-300"
+            className="px-3 py-1 rounded-full text-[11px] font-semibold transition-all duration-300"
             style={{
-              background: isBefore ? "#ef4444" : "transparent",
+              background: isBefore ? "#e5484d" : "transparent",
               color: isBefore ? "white" : "rgba(255,255,255,0.38)",
             }}
           >
             {t("before")}
           </div>
           <div
-            className="px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-[0.12em] transition-all duration-300"
+            className="px-3 py-1 rounded-full text-[11px] font-semibold transition-all duration-300"
             style={{
-              background: !isBefore ? "#fe8503" : "transparent",
+              background: !isBefore ? "#e8692e" : "transparent",
               color: !isBefore ? "white" : "rgba(255,255,255,0.38)",
             }}
           >
@@ -306,11 +307,11 @@ function IsometricMap() {
       {/* Mode label */}
       <div className="absolute bottom-4 inset-x-0 flex justify-center z-10 pointer-events-none">
         <div
-          className="px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all duration-500"
+          className="px-4 py-1.5 rounded-full text-[11px] font-medium transition-all duration-500"
           style={{
-            background: isBefore ? "rgba(239,68,68,0.15)" : "rgba(254,133,3,0.15)",
-            border: `1px solid ${isBefore ? "rgba(239,68,68,0.4)" : "rgba(254,133,3,0.4)"}`,
-            color: isBefore ? "#ef4444" : "#fe8503",
+            background: isBefore ? "rgba(229,72,77,0.15)" : "rgba(232,105,46,0.15)",
+            border: `1px solid ${isBefore ? "rgba(229,72,77,0.4)" : "rgba(232,105,46,0.4)"}`,
+            color: isBefore ? "#e5484d" : "#e8692e",
           }}
         >
           {isBefore ? t("inefficientRoutes") : t("optimizedRoutes")}
@@ -342,31 +343,31 @@ function IsometricMap() {
             <stop offset="0%" stopColor="#D1FAE5" /><stop offset="100%" stopColor="#6EE7B7" />
           </linearGradient>
           <linearGradient id="grad-front-secondary" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#fe8503" /><stop offset="100%" stopColor="#d97006" />
+            <stop offset="0%" stopColor="#e8692e" /><stop offset="100%" stopColor="#c44d18" />
           </linearGradient>
           <linearGradient id="grad-side-secondary" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#1a0a00" /><stop offset="100%" stopColor="#0a0500" />
+            <stop offset="0%" stopColor="#1c1c1c" /><stop offset="100%" stopColor="#0f0f0f" />
           </linearGradient>
           <linearGradient id="grad-top-hub" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#FEF3C7" /><stop offset="100%" stopColor="#FCD34D" />
           </linearGradient>
           <linearGradient id="grad-front-hub" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#fe8503" /><stop offset="100%" stopColor="#d97006" />
+            <stop offset="0%" stopColor="#e8692e" /><stop offset="100%" stopColor="#c44d18" />
           </linearGradient>
           <linearGradient id="grad-side-hub" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#3a1500" /><stop offset="100%" stopColor="#1a0800" />
+            <stop offset="0%" stopColor="#2a2a2a" /><stop offset="100%" stopColor="#161616" />
           </linearGradient>
         </defs>
 
         {/* Platform */}
         <g pointerEvents="none">
           <ellipse cx="280" cy="500" rx="200" ry="8" fill="#000" opacity="0.22" />
-          <path d="M 242 458 L 484 318 L 484 350 L 242 490 Z" fill="#04060e" stroke="#fe8503" strokeOpacity="0.12" strokeWidth="1" />
-          <path d="M 0 318 L 242 458 L 242 490 L 0 350 Z" fill="#1c1a0a" stroke="#fe8503" strokeOpacity="0.18" strokeWidth="1" />
-          <path d="M 242 458 L 484 318 L 242 178 L 0 318 Z" fill="#0d0a02" stroke="#fe8503" strokeOpacity="0.38" strokeWidth="1.2" />
-          <line x1="242" y1="458" x2="484" y2="318" stroke="#fe8503" strokeOpacity="0.7" strokeWidth="2" />
-          <line x1="242" y1="458" x2="0" y2="318" stroke="#fe8503" strokeOpacity="0.65" strokeWidth="2" />
-          <line x1="242" y1="458" x2="242" y2="490" stroke="#fe8503" strokeOpacity="0.55" strokeWidth="1.8" />
+          <path d="M 242 458 L 484 318 L 484 350 L 242 490 Z" fill="#0b0b0b" stroke="#e8692e" strokeOpacity="0.12" strokeWidth="1" />
+          <path d="M 0 318 L 242 458 L 242 490 L 0 350 Z" fill="#1c1c1c" stroke="#e8692e" strokeOpacity="0.18" strokeWidth="1" />
+          <path d="M 242 458 L 484 318 L 242 178 L 0 318 Z" fill="#141414" stroke="#e8692e" strokeOpacity="0.38" strokeWidth="1.2" />
+          <line x1="242" y1="458" x2="484" y2="318" stroke="#e8692e" strokeOpacity="0.7" strokeWidth="2" />
+          <line x1="242" y1="458" x2="0" y2="318" stroke="#e8692e" strokeOpacity="0.65" strokeWidth="2" />
+          <line x1="242" y1="458" x2="242" y2="490" stroke="#e8692e" strokeOpacity="0.55" strokeWidth="1.8" />
         </g>
 
         {/* Roads */}
@@ -382,8 +383,8 @@ function IsometricMap() {
           { pts: "256.9,224.0 234.4,237.0 246.5,244.0 269.0,231.0" },
         ].map((z, i) => (
           <g key={i} pointerEvents="none">
-            <polygon points={z.pts} fill="#fe8503" opacity="0.10" />
-            <polygon points={z.pts} fill="#fe8503" fillOpacity="0.05" stroke="#fe8503" strokeOpacity="0.70" strokeWidth="1.2" strokeDasharray="5 4" />
+            <polygon points={z.pts} fill="#e8692e" opacity="0.10" />
+            <polygon points={z.pts} fill="#e8692e" fillOpacity="0.05" stroke="#e8692e" strokeOpacity="0.70" strokeWidth="1.2" strokeDasharray="5 4" />
           </g>
         ))}
 
@@ -455,15 +456,15 @@ function IsometricMap() {
         {/* Location Labels */}
         {/* Hub */}
         <g pointerEvents="none">
-          <circle cx="261" cy="335" r="5" fill="#fe8503" opacity="0.3" />
-          <circle cx="261" cy="335" r="2.4" fill="#fe8503" />
-          <line x1="261" y1="335" x2="283" y2="363" stroke="#fe8503" strokeWidth="1" strokeDasharray="2 2" opacity="0.6" />
+          <circle cx="261" cy="335" r="5" fill="#e8692e" opacity="0.3" />
+          <circle cx="261" cy="335" r="2.4" fill="#e8692e" />
+          <line x1="261" y1="335" x2="283" y2="363" stroke="#e8692e" strokeWidth="1" strokeDasharray="2 2" opacity="0.6" />
           <text x="285" y="373" fontSize="11" fontWeight="900" fill="white" letterSpacing="0.08em" textAnchor="start"
-            style={{ paintOrder: "stroke", stroke: "rgba(8,11,20,0.95)", strokeWidth: 4, strokeLinejoin: "round" }}>
+            style={{ paintOrder: "stroke", stroke: "rgba(11,11,11,0.95)", strokeWidth: 4, strokeLinejoin: "round" }}>
             {t("headquarter")}
           </text>
-          <text x="285" y="384" fontSize="8" fontWeight="800" fill="#fe8503" letterSpacing="0.14em" textAnchor="start" opacity="0.95"
-            style={{ paintOrder: "stroke", stroke: "rgba(8,11,20,0.85)", strokeWidth: 2.5, strokeLinejoin: "round" }}>
+          <text x="285" y="384" fontSize="8" fontWeight="800" fill="#e8692e" letterSpacing="0.14em" textAnchor="start" opacity="0.95"
+            style={{ paintOrder: "stroke", stroke: "rgba(11,11,11,0.85)", strokeWidth: 2.5, strokeLinejoin: "round" }}>
             {t("workDestination")}
           </text>
         </g>
@@ -474,7 +475,7 @@ function IsometricMap() {
           <circle cx="397" cy="318" r="2.4" fill={CAR_COLORS[0].body} />
           <line x1="397" y1="318" x2="419" y2="286" stroke={CAR_COLORS[0].body} strokeWidth="1" strokeDasharray="2 2" opacity="0.6" />
           <text x="421" y="282" fontSize="11" fontWeight="900" fill="white" letterSpacing="0.08em" textAnchor="start"
-            style={{ paintOrder: "stroke", stroke: "rgba(8,11,20,0.95)", strokeWidth: 4, strokeLinejoin: "round" }}>
+            style={{ paintOrder: "stroke", stroke: "rgba(11,11,11,0.95)", strokeWidth: 4, strokeLinejoin: "round" }}>
             {t("routeA")}
           </text>
         </g>
@@ -485,7 +486,7 @@ function IsometricMap() {
           <circle cx="87" cy="324" r="2.4" fill={CAR_COLORS[1].body} />
           <line x1="87" y1="324" x2="65" y2="292" stroke={CAR_COLORS[1].body} strokeWidth="1" strokeDasharray="2 2" opacity="0.6" />
           <text x="63" y="288" fontSize="11" fontWeight="900" fill="white" letterSpacing="0.08em" textAnchor="end"
-            style={{ paintOrder: "stroke", stroke: "rgba(8,11,20,0.95)", strokeWidth: 4, strokeLinejoin: "round" }}>
+            style={{ paintOrder: "stroke", stroke: "rgba(11,11,11,0.95)", strokeWidth: 4, strokeLinejoin: "round" }}>
             {t("routeB")}
           </text>
         </g>
@@ -496,7 +497,7 @@ function IsometricMap() {
           <circle cx="252" cy="234" r="2.4" fill={CAR_COLORS[2].body} />
           <line x1="252" y1="234" x2="274" y2="202" stroke={CAR_COLORS[2].body} strokeWidth="1" strokeDasharray="2 2" opacity="0.6" />
           <text x="276" y="198" fontSize="11" fontWeight="900" fill="white" letterSpacing="0.08em" textAnchor="start"
-            style={{ paintOrder: "stroke", stroke: "rgba(8,11,20,0.95)", strokeWidth: 4, strokeLinejoin: "round" }}>
+            style={{ paintOrder: "stroke", stroke: "rgba(11,11,11,0.95)", strokeWidth: 4, strokeLinejoin: "round" }}>
             {t("routeC")}
           </text>
         </g>
@@ -504,26 +505,26 @@ function IsometricMap() {
         {/* Route length indicator badges */}
         {isBefore ? (
           <g>
-            <rect x="160" y="408" width="164" height="18" rx="9" fill="rgba(50,0,0,0.92)" stroke="#ef4444" strokeOpacity="0.7" strokeWidth="1" />
-            <text x="242" y="420.5" fontSize="8.5" fontWeight="700" fill="#ef4444" textAnchor="middle" letterSpacing="0.05em">{t("longerRoutes")}</text>
+            <rect x="160" y="408" width="164" height="18" rx="9" fill="rgba(50,0,0,0.92)" stroke="#e5484d" strokeOpacity="0.7" strokeWidth="1" />
+            <text x="242" y="420.5" fontSize="8.5" fontWeight="700" fill="#e5484d" textAnchor="middle" letterSpacing="0.05em">{t("longerRoutes")}</text>
           </g>
         ) : (
           <g>
-            <rect x="168" y="408" width="148" height="18" rx="9" fill="rgba(0,30,0,0.92)" stroke="#22c55e" strokeOpacity="0.7" strokeWidth="1" />
-            <text x="242" y="420.5" fontSize="8.5" fontWeight="700" fill="#22c55e" textAnchor="middle" letterSpacing="0.05em">{t("routesOptimized")}</text>
+            <rect x="168" y="408" width="148" height="18" rx="9" fill="rgba(0,30,0,0.92)" stroke="#38b56a" strokeOpacity="0.7" strokeWidth="1" />
+            <text x="242" y="420.5" fontSize="8.5" fontWeight="700" fill="#38b56a" textAnchor="middle" letterSpacing="0.05em">{t("routesOptimized")}</text>
           </g>
         )}
 
         {/* Car legend */}
         {[
-          { label: t("routeLegendA"), color: "#fe8503", x: 15, y: 452 },
-          { label: t("routeLegendB"), color: "#22d3ee", x: 95, y: 452 },
-          { label: t("routeLegendC"), color: "#a78bfa", x: 175, y: 452 },
+          { label: t("routeLegendA"), color: "#e8692e", x: 15, y: 452 },
+          { label: t("routeLegendB"), color: "#7d8cf5", x: 95, y: 452 },
+          { label: t("routeLegendC"), color: "#b072e0", x: 175, y: 452 },
         ].map((item) => (
           <g key={item.label} pointerEvents="none">
             <circle cx={item.x} cy={item.y} r="4" fill={item.color} opacity="0.9" />
             <text x={item.x + 8} y={item.y + 4} fontSize="7.5" fontWeight="700" fill="white" opacity="0.65" letterSpacing="0.06em"
-              style={{ paintOrder: "stroke", stroke: "rgba(8,11,20,0.8)", strokeWidth: 2 }}>
+              style={{ paintOrder: "stroke", stroke: "rgba(11,11,11,0.8)", strokeWidth: 2 }}>
               {item.label}
             </text>
           </g>
@@ -548,43 +549,30 @@ export function HeroSection() {
       id="home"
       className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-surface pt-16 sm:pt-20"
     >
-      {/* Background: faint grid fading out at the edges + one warm glow */}
-      <div className="absolute inset-0 -z-10 pointer-events-none">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,black,transparent)]" />
-        <div className="perf-blur absolute top-1/3 end-1/4 w-[300px] sm:w-[640px] h-[300px] sm:h-[640px] bg-primary/[0.07] rounded-full blur-[100px] sm:blur-[140px]" />
-      </div>
-
       <div className="mx-auto w-full max-w-7xl px-6 pb-12 pt-12 sm:pb-16 sm:pt-20 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
 
           {/* Left: Copy */}
           <div>
-            <p className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] py-1.5 ps-3 pe-4 text-xs font-medium tracking-wide text-white/75">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-primary opacity-60 motion-safe:animate-ping" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
-              </span>
-              {t("badge")}
-            </p>
 
-            <h1 className="mt-8 text-balance text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.04em] text-white sm:text-6xl lg:text-[4.1rem]">
+            <h1 className="text-balance text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.04em] text-foreground sm:text-6xl lg:text-[4.1rem]">
               {t("titleLine1")}{" "}
-              <span className="text-primary">{t("titleHighlight")}</span>
+              <span className="text-brand-ink">{t("titleHighlight")}</span>
             </h1>
 
-            <div className="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-lg font-medium text-white/65 sm:text-xl">
+            <div className="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-lg font-medium text-fg-secondary sm:text-xl">
               <span>{t("rotatingPrefix")}</span>
               <RotatingText
                 texts={t.raw("rotatingWords") as string[]}
                 splitBy="words"
                 auto={!prefersReducedMotion}
                 rotationInterval={2400}
-                mainClassName="overflow-hidden font-semibold text-white"
+                mainClassName="overflow-hidden font-semibold text-foreground"
                 splitLevelClassName="overflow-hidden"
               />
             </div>
 
-            <p className="mt-6 max-w-xl text-pretty text-base leading-7 text-white/65 sm:text-lg sm:leading-8">
+            <p className="mt-6 max-w-xl text-pretty text-base leading-7 text-fg-secondary sm:text-lg sm:leading-8">
               {t("description")}
             </p>
 
@@ -592,7 +580,7 @@ export function HeroSection() {
               <Button
                 size="lg"
                 asChild
-                className="h-12 gap-2 rounded-lg bg-primary px-7 text-sm font-semibold text-ink shadow-[0_8px_30px_-8px_rgba(254,133,3,0.55)] hover:bg-[#ff9a2e] focus-visible:ring-primary/60"
+                className="h-12 gap-2 rounded-lg bg-primary px-7 text-sm font-semibold text-primary-foreground hover:bg-primary-hover focus-visible:ring-brand/60"
               >
                 <Link href={CALENDAR_URL} target="_blank" rel="noopener noreferrer">
                   {tCommon("actions.requestEnterpriseDemo")}
@@ -603,7 +591,7 @@ export function HeroSection() {
                 size="lg"
                 variant="ghost"
                 asChild
-                className="h-12 gap-1.5 rounded-lg border border-white/12 px-6 text-sm font-medium text-white/85 hover:border-white/25 hover:bg-white/[0.05] hover:text-white"
+                className="h-12 gap-1.5 rounded-lg border border-line-strong px-6 text-sm font-medium text-foreground hover:border-line-strong hover:bg-subtle hover:text-foreground"
               >
                 <Link href={`${basePath}/explore`}>
                   {tCommon("actions.explorePlatform")}
@@ -611,6 +599,9 @@ export function HeroSection() {
                 </Link>
               </Button>
             </div>
+
+            {/* The product's name, kept from the old label above the headline (no eyebrows above headings). */}
+            <p className="mt-6 text-sm text-muted-foreground">{t("badge")}</p>
           </div>
 
           {/* Right: Isometric Map */}
@@ -620,22 +611,21 @@ export function HeroSection() {
             transition={{ duration: 1.1, delay: 0.3, ease: "easeOut" }}
             className="relative"
           >
-            <div className="absolute -inset-6 bg-primary/[0.05] rounded-3xl blur-3xl" />
             <IsometricMap />
           </motion.div>
 
         </div>
 
         {/* Proof strip */}
-        <div className="mt-16 border-t border-white/[0.08] pt-8 sm:mt-20">
+        <div className="mt-16 border-t border-border pt-8 sm:mt-20">
           <p className="sr-only">{t("proof.label")}</p>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
             {proof.map((item) => (
-              <div key={item.label} className="lg:border-s lg:border-white/[0.08] lg:ps-6 lg:first:border-s-0 lg:first:ps-0">
+              <div key={item.label} className="lg:border-s lg:border-border lg:ps-6 lg:first:border-s-0 lg:first:ps-0">
                 <dt className="sr-only">{item.label}</dt>
                 <dd>
-                  <span className="block text-3xl font-semibold tabular-nums tracking-[-0.03em] text-white ltr-content">{item.value}</span>
-                  <span className="mt-1.5 block text-sm leading-6 text-white/60">{item.label}</span>
+                  <span className="block text-3xl font-semibold tabular-nums tracking-[-0.03em] text-foreground ltr-content">{item.value}</span>
+                  <span className="mt-1.5 block text-sm leading-6 text-fg-secondary">{item.label}</span>
                 </dd>
               </div>
             ))}

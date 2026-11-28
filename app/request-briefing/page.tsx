@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function RequestBriefingPage() {
   return (
-    <main className="min-h-screen bg-[#080b14]">
+    <main className="min-h-screen bg-background">
       <Navbar />
       <div className="pt-20">
         <BriefingFormSection />

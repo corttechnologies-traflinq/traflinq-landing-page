@@ -5,13 +5,14 @@ import { LocaleProvider } from '@/components/locale-provider'
 import { MotionProvider } from '@/components/motion-provider'
 import { geist, notoSansArabic } from './fonts'
 import './globals.css'
+import { ThemeProvider } from '@/components/theme-provider'
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
   viewportFit: 'cover',
-  themeColor: '#080b14',
+  themeColor: '#0b0b0b',
   colorScheme: 'dark',
 }
 
@@ -101,13 +102,16 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`dark bg-background ${geist.variable} ${notoSansArabic.variable}`}>
+    <html lang="en" className={`bg-background ${geist.variable} ${notoSansArabic.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased">
-        <LocaleProvider>
-          <MotionProvider>
-            {children}
-          </MotionProvider>
-        </LocaleProvider>
+        {/* One theme setting, dark by default (same key and default as the Traflinq web app). */}
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} storageKey="traflinq-theme" disableTransitionOnChange>
+          <LocaleProvider>
+            <MotionProvider>
+              {children}
+            </MotionProvider>
+          </LocaleProvider>
+        </ThemeProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

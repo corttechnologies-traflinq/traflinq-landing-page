@@ -1,4 +1,4 @@
-import { Link2, Building2, Settings, Shield } from "lucide-react"
+import { Link2, Building2, Settings, Shield } from "@/components/icons"
 
 const integrations = [
   {
@@ -28,9 +28,9 @@ export function VendorIntegrationSection() {
     <section id="vendor-integration" className="py-24 sm:py-32 bg-foreground text-background">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <div className="mb-4 inline-flex items-center rounded-full bg-primary/20 px-4 py-1.5">
-            <Link2 className="mr-2 h-4 w-4 text-primary" />
-            <span className="text-sm font-medium text-primary">Vendor Integration</span>
+          <div className="mb-4 inline-flex items-center rounded-full bg-brand/20 px-4 py-1.5">
+            <Link2 className="mr-2 h-4 w-4 text-brand-ink" />
+            <span className="text-sm font-medium text-brand-ink">Vendor Integration</span>
           </div>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl text-balance">
             Seamless Vendor Connectivity
@@ -45,10 +45,10 @@ export function VendorIntegrationSection() {
             {integrations.map((item) => (
               <div
                 key={item.title}
-                className="relative group p-8 bg-background/5 backdrop-blur rounded-2xl border border-background/10 hover:border-primary/50 transition-all"
+                className="relative group p-8 bg-background/5 rounded-2xl border border-background/10 hover:border-brand/50 transition-all"
               >
-                <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/20 group-hover:bg-primary/30 transition-colors">
-                  <item.icon className="h-7 w-7 text-primary" />
+                <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-brand/20 group-hover:bg-brand/30 transition-colors">
+                  <item.icon className="h-7 w-7 text-brand-ink" />
                 </div>
                 <h3 className="mt-6 text-xl font-semibold">{item.title}</h3>
                 <p className="mt-2 text-background/70">{item.description}</p>
@@ -64,8 +64,8 @@ export function VendorIntegrationSection() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
               {/* Company Side */}
               <div className="text-center">
-                <div className="inline-flex h-20 w-20 items-center justify-center rounded-2xl bg-primary/20 mb-4">
-                  <Building2 className="h-10 w-10 text-primary" />
+                <div className="inline-flex h-20 w-20 items-center justify-center rounded-2xl bg-brand/20 mb-4">
+                  <Building2 className="h-10 w-10 text-brand-ink" />
                 </div>
                 <p className="font-semibold">Your Company</p>
                 <p className="text-sm text-background/60 mt-1">Client Dashboard</p>
@@ -73,17 +73,17 @@ export function VendorIntegrationSection() {
 
               {/* Connection */}
               <div className="text-center">
-                <div className="h-px bg-gradient-to-r from-transparent via-primary to-transparent w-full mb-4 hidden md:block" />
+                <div className="h-px bg-border w-full mb-4 hidden md:block" />
                 <div className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-primary text-primary-foreground font-semibold">
                   Traflinq Platform
                 </div>
-                <div className="h-px bg-gradient-to-r from-transparent via-primary to-transparent w-full mt-4 hidden md:block" />
+                <div className="h-px bg-border w-full mt-4 hidden md:block" />
               </div>
 
               {/* Vendor Side */}
               <div className="text-center">
-                <div className="inline-flex h-20 w-20 items-center justify-center rounded-2xl bg-primary/20 mb-4">
-                  <Settings className="h-10 w-10 text-primary" />
+                <div className="inline-flex h-20 w-20 items-center justify-center rounded-2xl bg-brand/20 mb-4">
+                  <Settings className="h-10 w-10 text-brand-ink" />
                 </div>
                 <p className="font-semibold">Multiple Vendors</p>
                 <p className="text-sm text-background/60 mt-1">Vendor Dashboards</p>

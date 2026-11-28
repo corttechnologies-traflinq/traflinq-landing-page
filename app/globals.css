@@ -4,84 +4,155 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #131313;
+  /* Traflinq design system (mirrors cort-webapp app/globals.css, portal light theme). */
+  --background: #f7f7f8;
+  --foreground: #18181b;
   --card: #ffffff;
-  --card-foreground: #131313;
+  --card-foreground: #18181b;
   --popover: #ffffff;
-  --popover-foreground: #131313;
-  --primary: #fe8503;
+  --popover-foreground: #18181b;
+  /* Solid fill behind white text (buttons). Coral itself is only 3.5:1 with white. */
+  --primary: #c24b17;
+  --primary-hover: #ad4314;
   --primary-foreground: #ffffff;
-  --secondary: #f5f5f5;
-  --secondary-foreground: #131313;
-  --muted: #f5f5f5;
-  --muted-foreground: #6b6b6b;
-  --accent: #fe8503;
-  --accent-foreground: #ffffff;
-  --destructive: #dc2626;
-  --destructive-foreground: #dc2626;
-  --border: #e5e5e5;
-  --input: #e5e5e5;
-  --ring: #fe8503;
-  --chart-1: #fe8503;
-  --chart-2: #2a9d8f;
-  --chart-3: #264653;
-  --chart-4: #e9c46a;
-  --chart-5: #f4a261;
+  --secondary: #f1f1f2;
+  --secondary-foreground: #18181b;
+  --muted: #f1f1f2;
+  --muted-foreground: #63636b;
+  --accent: rgba(24, 24, 27, 0.045);
+  --accent-foreground: #18181b;
+  --destructive: #c8333a;
+  --destructive-foreground: #c8333a;
+  --border: rgba(24, 24, 27, 0.09);
+  --input: rgba(24, 24, 27, 0.14);
+  --ring: #e2622a;
+  --chart-1: #e2622a;
+  --chart-2: #6e7ff0;
+  --chart-3: #2a9f59;
+  --chart-4: #9b4fc4;
+  --chart-5: #c08400;
   --radius: 0.625rem;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #131313;
-  --sidebar-primary: #fe8503;
+  --sidebar: #ebebed;
+  --sidebar-foreground: #18181b;
+  --sidebar-primary: #c24b17;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f5f5f5;
-  --sidebar-accent-foreground: #131313;
-  --sidebar-border: #e5e5e5;
-  --sidebar-ring: #fe8503;
+  --sidebar-accent: rgba(24, 24, 27, 0.045);
+  --sidebar-accent-foreground: #18181b;
+  --sidebar-border: rgba(24, 24, 27, 0.09);
+  --sidebar-ring: #e2622a;
+
+  /* Brand accent: coral for marks, coral ink for text, washes for tinted surfaces. */
+  --brand: #e2622a;
+  --brand-ink: #b34a17;
+  --brand-soft: #fdeee5;
+  --brand-line: #f7c7ab;
+  --fg-secondary: rgba(24, 24, 27, 0.74);
+  --subtle: rgba(24, 24, 27, 0.045);
+  --line-strong: rgba(24, 24, 27, 0.15);
+  --frame: #ebebed;
+  --success: #2a9f59;
+  --warning: #c08400;
+  --warning-ink: #a75a00;
+  --warning-soft: #fdf6e3;
+  --info: #6e7ff0;
+  --info-ink: #4453c9;
+  --info-soft: #eff1fe;
+  --success-ink: #15803d;
+  --success-soft: #edf9f1;
+  --danger-ink: #c8333a;
+  --danger-soft: #fdeeee;
+  --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04);
+  --shadow-overlay: 0 24px 48px rgba(24, 24, 27, 0.16);
 }
 
 .dark {
-  --background: #080b14;
-  --foreground: #ffffff;
-  --card: #1a1a1a;
-  --card-foreground: #ffffff;
-  --popover: #1a1a1a;
-  --popover-foreground: #ffffff;
-  --primary: #fe8503;
-  --primary-foreground: #0a0d16;
-  --secondary: #2a2a2a;
-  --secondary-foreground: #ffffff;
-  --muted: #2a2a2a;
-  --muted-foreground: #a0a0a0;
-  --accent: #fe8503;
-  --accent-foreground: #ffffff;
-  --destructive: #991b1b;
-  --destructive-foreground: #f87171;
-  --border: #2a2a2a;
-  --input: #2a2a2a;
-  --ring: #fe8503;
-  --chart-1: #fe8503;
-  --chart-2: #2dd4bf;
-  --chart-3: #f4a261;
-  --chart-4: #c084fc;
-  --chart-5: #fb7185;
-  --sidebar: #1a1a1a;
-  --sidebar-foreground: #ffffff;
-  --sidebar-primary: #fe8503;
+  /* Traflinq design system, portal dark theme (the default). */
+  --background: #0b0b0b;
+  --foreground: #ededed;
+  --card: #141414;
+  --card-foreground: #ededed;
+  --popover: #1c1c1c;
+  --popover-foreground: #ededed;
+  --primary: #c44d18;
+  --primary-hover: #b04515;
+  --primary-foreground: #ffffff;
+  --secondary: #1c1c1c;
+  --secondary-foreground: #ededed;
+  --muted: #1c1c1c;
+  --muted-foreground: rgba(237, 237, 237, 0.55);
+  --accent: rgba(255, 255, 255, 0.045);
+  --accent-foreground: #ededed;
+  --destructive: #f2777b;
+  --destructive-foreground: #f2777b;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #e8692e;
+  --chart-1: #e8692e;
+  --chart-2: #7d8cf5;
+  --chart-3: #38b56a;
+  --chart-4: #b072e0;
+  --chart-5: #c08e12;
+  --sidebar: #161616;
+  --sidebar-foreground: #ededed;
+  --sidebar-primary: #c44d18;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #2a2a2a;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #2a2a2a;
-  --sidebar-ring: #fe8503;
+  --sidebar-accent: rgba(255, 255, 255, 0.045);
+  --sidebar-accent-foreground: #ededed;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: #e8692e;
+
+  --brand: #e8692e;
+  --brand-ink: #f2905f;
+  --brand-soft: rgba(232, 105, 46, 0.16);
+  --brand-line: rgba(232, 105, 46, 0.4);
+  --fg-secondary: rgba(237, 237, 237, 0.72);
+  --subtle: rgba(255, 255, 255, 0.045);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --frame: #161616;
+  --success: #38b56a;
+  --warning: #c08e12;
+  --warning-ink: #f0c158;
+  --warning-soft: rgba(192, 142, 18, 0.16);
+  --info: #7d8cf5;
+  --info-ink: #a3adfa;
+  --info-soft: rgba(125, 140, 245, 0.14);
+  --success-ink: #5ccf88;
+  --success-soft: rgba(56, 181, 106, 0.14);
+  --danger-ink: #f2777b;
+  --danger-soft: rgba(229, 72, 77, 0.14);
+  --shadow-card: none;
+  --shadow-overlay: 0 24px 64px rgba(0, 0, 0, 0.7);
 }
 
 @theme inline {
   --font-sans: 'Geist', 'Geist Fallback';
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
   --color-background: var(--background);
-  --color-surface: #080b14;
-  --color-surface-raised: #0b0f1a;
-  --color-surface-sunken: #06080f;
-  --color-ink: #0a0d16;
+  /* Legacy surface names, now theme-aware. */
+  --color-surface: var(--background);
+  --color-surface-raised: var(--card);
+  --color-surface-sunken: var(--frame);
+  --color-ink: var(--foreground);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-line: var(--brand-line);
+  --color-primary-hover: var(--primary-hover);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-subtle: var(--subtle);
+  --color-line-strong: var(--line-strong);
+  --color-frame: var(--frame);
+  --color-success: var(--success);
+  --color-success-ink: var(--success-ink);
+  --color-warning: var(--warning);
+  --color-warning-ink: var(--warning-ink);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-ink: var(--info-ink);
+  --color-info-soft: var(--info-soft);
+  --color-success-soft: var(--success-soft);
+  --color-danger-ink: var(--danger-ink);
+  --color-danger-soft: var(--danger-soft);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -119,12 +190,16 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+html.dark {
+  color-scheme: dark;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   html {
-    color-scheme: dark;
+    color-scheme: light;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     hanging-punctuation: first last;
@@ -180,7 +255,7 @@ a,
   .backdrop-blur-sm,
   .backdrop-blur-md,
   .backdrop-blur-xl {
-    background-color: rgb(8 11 20 / 0.92);
+    background-color: color-mix(in srgb, var(--background) 92%, transparent);
   }
 }
 
@@ -194,7 +269,7 @@ a,
 /* Firefox + standard scrollbar */
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+  scrollbar-color: var(--line-strong) transparent;
 }
 
 /* Custom Scrollbar */
@@ -205,56 +280,35 @@ a,
   background: transparent;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--border);
   border-radius: 10px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--line-strong);
 }
 
 /* ── Landing design primitives ─────────────────────────────────────────── */
 
 @layer components {
-/* Section eyebrow: neutral label with a single orange tick (keeps orange scarce) */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
-  font-size: 0.75rem;
-  line-height: 1rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgb(255 255 255 / 0.62);
-}
-.eyebrow::before {
-  content: "";
-  width: 1.25rem;
-  height: 1px;
-  background: var(--primary);
-}
-html[dir="rtl"] .eyebrow {
-  letter-spacing: 0;
-}
-
-/* Raised panel: soft vertical gradient + inner top highlight instead of flat fill */
+/* Card surface: flat, hairline border, tonal depth (Traflinq design system). */
 .panel {
   position: relative;
-  border: 1px solid rgb(255 255 255 / 0.07);
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.035) 0%, rgb(255 255 255 / 0.012) 100%);
-  box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.06), 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
 }
 
-/* Neutral icon tile (orange reserved for actions and one accent per view) */
+/* Icon tile: bordered square holding a muted icon (card headers, feature rows). */
 .icon-tile {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border-radius: 0.75rem;
-  border: 1px solid rgb(255 255 255 / 0.08);
-  background: rgb(255 255 255 / 0.04);
-  color: rgb(255 255 255 / 0.85);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted-foreground);
 }
 
 /* Visible keyboard focus for custom controls on the dark surface */

@@ -7,7 +7,7 @@ import {
   Activity, Shield, Zap, CheckCircle2,
   AlertTriangle, XCircle, RefreshCw, ArrowUpRight,
   Globe, BarChart2
-} from "lucide-react"
+} from "@/components/icons"
 
 const VENDORS = [
   {
@@ -15,9 +15,9 @@ const VENDORS = [
     title: "Employee Shuttles",
     subtitle: "Dedicated Corporate Routes",
     icon: Bus,
-    color: "#fe8503",
-    bgGlow: "rgba(254,133,3,0.08)",
-    border: "border-primary/20",
+    color: "#e8692e",
+    bgGlow: "rgba(232,105,46,0.08)",
+    border: "border-brand/20",
     fleet: 124,
     active: 98,
     utilization: 91,
@@ -34,9 +34,9 @@ const VENDORS = [
     title: "Rent-a-Car",
     subtitle: "On-Demand Executive Fleet",
     icon: Car,
-    color: "#3b82f6",
-    bgGlow: "rgba(59,130,246,0.08)",
-    border: "border-blue-500/20",
+    color: "#7d8cf5",
+    bgGlow: "rgba(125,140,245,0.08)",
+    border: "border-info/20",
     fleet: 486,
     active: 312,
     utilization: 89,
@@ -53,9 +53,9 @@ const VENDORS = [
     title: "Pool Cars",
     subtitle: "Shared Fleet Management",
     icon: Activity,
-    color: "#10b981",
-    bgGlow: "rgba(16,185,129,0.08)",
-    border: "border-emerald-500/20",
+    color: "#38b56a",
+    bgGlow: "rgba(56,181,106,0.08)",
+    border: "border-success/20",
     fleet: 42,
     active: 36,
     utilization: 84,
@@ -92,26 +92,26 @@ export default function CompanyPortalDemo() {
         {/* Bottom Row */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           {/* Cross-Vendor Activity Chart */}
-          <div className="lg:col-span-2 bg-[#0d1120] border border-white/10 rounded-[2rem] p-7 shadow-[0_2px_16px_rgba(0,0,0,0.4)] hover:shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition-all duration-200">
+          <div className="lg:col-span-2 bg-card border border-border rounded-[14px] p-7 shadow-[var(--shadow-card)] hover:shadow-[0_4px_12px_rgba(24,24,27,0.08)] transition-all duration-200">
             <div className="flex items-center justify-between mb-1">
               <h3 className="font-bold text-lg flex items-center gap-2">
-                <BarChart2 size={18} className="text-[#fe8503]" />
+                <BarChart2 size={18} className="text-brand-ink" />
                 Cross-Vendor Trip Activity
               </h3>
               <div className="flex items-center gap-3">
                 {[
-                  { label: "Shuttles", color: "bg-[#fe8503]" },
-                  { label: "Rent-a-Car", color: "bg-blue-500" },
-                  { label: "Pool Cars", color: "bg-emerald-500" },
+                  { label: "Shuttles", color: "bg-primary" },
+                  { label: "Rent-a-Car", color: "bg-info" },
+                  { label: "Pool Cars", color: "bg-success" },
                 ].map((l) => (
-                  <div key={l.label} className="flex items-center gap-1.5 text-[10px] text-white/40">
+                  <div key={l.label} className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
                     <div className={`h-2 w-2 rounded-full ${l.color}`} />
                     {l.label}
                   </div>
                 ))}
               </div>
             </div>
-            <p className="text-xs text-white/30 mb-6">Last 7 days — grouped by segment</p>
+            <p className="text-xs text-muted-foreground mb-6">Last 7 days — grouped by segment</p>
 
             <div className="flex items-end gap-3 h-40">
               {[
@@ -120,7 +120,7 @@ export default function CompanyPortalDemo() {
               ].map((bars, i) => (
                 <div key={i} className="flex-1 flex gap-0.5 items-end h-full group">
                   {bars.map((h, j) => {
-                    const colors = ["bg-[#fe8503]/70 hover:bg-[#fe8503]", "bg-blue-500/70 hover:bg-blue-500", "bg-emerald-500/70 hover:bg-emerald-500"]
+                    const colors = ["bg-brand/70 hover:bg-primary-hover", "bg-info/70 hover:bg-info", "bg-success/70 hover:bg-success"]
                     return (
                       <motion.div
                         key={j}
@@ -137,19 +137,19 @@ export default function CompanyPortalDemo() {
             </div>
             <div className="flex justify-between mt-3">
               {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
-                <span key={d} className="flex-1 text-center text-[10px] text-white/20 font-medium">{d}</span>
+                <span key={d} className="flex-1 text-center text-[10px] text-muted-foreground font-medium">{d}</span>
               ))}
             </div>
           </div>
 
           {/* Live Integrity Alerts */}
-          <div className="bg-[#0d1120] border border-white/10 rounded-[2rem] p-7 shadow-[0_2px_16px_rgba(0,0,0,0.4)] hover:shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition-all duration-200">
+          <div className="bg-card border border-border rounded-[14px] p-7 shadow-[var(--shadow-card)] hover:shadow-[0_4px_12px_rgba(24,24,27,0.08)] transition-all duration-200">
             <div className="flex items-center justify-between mb-5">
               <h3 className="font-bold text-lg flex items-center gap-2">
-                <Zap size={18} className="text-[#fe8503]" />
+                <Zap size={18} className="text-brand-ink" />
                 Live Alerts
               </h3>
-              <span className="text-[10px] uppercase tracking-widest text-white/20 font-bold">Real-time</span>
+              <span className="text-[11px] text-muted-foreground font-medium">Real-time</span>
             </div>
             <div className="space-y-3">
               <AlertPill type="warning" title="Ghost Seat — Route 42B" desc="4 unoccupied seats verified" time="12m ago" />
@@ -173,17 +173,17 @@ function KpiCard({ icon: Icon, label, value, change }: { icon: any; label: strin
     <motion.div
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-[#0d1120] border border-white/10 p-5 rounded-[2rem] shadow-[0_2px_16px_rgba(0,0,0,0.4)] hover:shadow-[0_4px_24px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 transition-all duration-200 group"
+      className="bg-card border border-border p-5 rounded-[14px] shadow-[var(--shadow-card)] hover:shadow-[0_4px_12px_rgba(24,24,27,0.08)] hover:-translate-y-0.5 transition-all duration-200 group"
     >
       <div className="flex items-center justify-between mb-4">
-        <div className="h-9 w-9 rounded-xl bg-white/5 flex items-center justify-center text-white/50 group-hover:text-[#fe8503] transition-colors">
+        <div className="h-9 w-9 rounded-xl bg-subtle flex items-center justify-center text-muted-foreground group-hover:text-brand-ink transition-colors">
           <Icon size={18} />
         </div>
-        <span className="text-[11px] font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full flex items-center gap-1">
+        <span className="text-[11px] font-bold text-success-ink bg-success/10 px-2 py-0.5 rounded-full flex items-center gap-1">
           <ArrowUpRight size={10} />{change}
         </span>
       </div>
-      <p className="text-[10px] text-white/30 font-bold uppercase tracking-wider">{label}</p>
+      <p className="text-[11px] text-muted-foreground font-medium">{label}</p>
       <p className="text-3xl font-black mt-1 tracking-tight">{value}</p>
     </motion.div>
   )
@@ -196,11 +196,9 @@ function VendorCard({ vendor: v, delay }: { vendor: any; delay: number }) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay, duration: 0.6 }}
-      className="bg-[#0d1120] border border-white/10 rounded-[2rem] p-7 shadow-[0_2px_16px_rgba(0,0,0,0.4)] hover:shadow-[0_4px_24px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 transition-all duration-200 relative overflow-hidden group"
+      className="bg-card border border-border rounded-[14px] p-7 shadow-[var(--shadow-card)] hover:shadow-[0_4px_12px_rgba(24,24,27,0.08)] hover:-translate-y-0.5 transition-all duration-200 relative overflow-hidden group"
     >
       {/* Subtle glow */}
-      <div className="absolute top-0 right-0 w-40 h-40 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"
-        style={{ background: v.bgGlow }} />
 
       <div className="relative z-10">
         {/* Header */}
@@ -211,11 +209,11 @@ function VendorCard({ vendor: v, delay }: { vendor: any; delay: number }) {
             </div>
             <div>
               <h3 className="font-bold text-base leading-tight">{v.title}</h3>
-              <p className="text-[11px] text-white/30 mt-0.5">{v.subtitle}</p>
+              <p className="text-[11px] text-muted-foreground mt-0.5">{v.subtitle}</p>
             </div>
           </div>
-          <div className="flex items-center gap-1 text-[10px] font-bold text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full">
-            <div className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="flex items-center gap-1 text-[10px] font-bold text-success-ink bg-success/10 px-2 py-1 rounded-full">
+            <div className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
             Live
           </div>
         </div>
@@ -224,8 +222,8 @@ function VendorCard({ vendor: v, delay }: { vendor: any; delay: number }) {
         <div className="mb-5">
           <p className="text-4xl font-black tabular-nums tracking-tighter">{v.fleet.toLocaleString()}</p>
           <div className="flex items-center gap-2 mt-1">
-            <p className="text-[11px] text-white/30 font-bold uppercase tracking-wider">Total Fleet</p>
-            <span className="text-[10px] font-bold text-emerald-500">{v.change}</span>
+            <p className="text-[11px] text-muted-foreground font-medium">Total Fleet</p>
+            <span className="text-[10px] font-bold text-success-ink">{v.change}</span>
           </div>
         </div>
 
@@ -250,8 +248,8 @@ function VendorCard({ vendor: v, delay }: { vendor: any; delay: number }) {
             { label: "On-Time", value: `${v.onTime}%` },
             { label: "Rating", value: `${v.rating}★` },
           ].map((s) => (
-            <div key={s.label} className="bg-white/5 rounded-xl p-3 text-center">
-              <p className="text-[10px] text-white/30 uppercase tracking-wider font-bold">{s.label}</p>
+            <div key={s.label} className="bg-subtle rounded-xl p-3 text-center">
+              <p className="text-[11px] text-muted-foreground font-medium">{s.label}</p>
               <p className="text-sm font-bold mt-0.5" style={{ color: v.color }}>{s.value}</p>
             </div>
           ))}
@@ -259,11 +257,11 @@ function VendorCard({ vendor: v, delay }: { vendor: any; delay: number }) {
 
         {/* Utilization bar */}
         <div className="space-y-1.5">
-          <div className="flex justify-between text-[10px] text-white/30">
+          <div className="flex justify-between text-[10px] text-muted-foreground">
             <span>Fleet Active</span>
-            <span className="font-bold text-white/60">{v.active.toLocaleString()} / {v.fleet.toLocaleString()}</span>
+            <span className="font-bold text-fg-secondary">{v.active.toLocaleString()} / {v.fleet.toLocaleString()}</span>
           </div>
-          <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
+          <div className="h-1.5 bg-subtle rounded-full overflow-hidden">
             <motion.div
               className="h-full rounded-full"
               style={{ background: v.color }}
@@ -275,13 +273,13 @@ function VendorCard({ vendor: v, delay }: { vendor: any; delay: number }) {
         </div>
 
         {/* Savings footer */}
-        <div className="mt-5 pt-4 border-t border-white/[0.06] flex items-center justify-between">
+        <div className="mt-5 pt-4 border-t border-border flex items-center justify-between">
           <div>
-            <p className="text-[10px] text-white/30 uppercase tracking-widest font-bold">Monthly Savings</p>
+            <p className="text-[11px] text-muted-foreground font-medium">Monthly Savings</p>
             <p className="text-lg font-black mt-0.5" style={{ color: v.color }}>{v.savings}</p>
           </div>
           <div className="text-right">
-            <p className="text-[10px] text-white/30 uppercase tracking-widest font-bold">Vendors</p>
+            <p className="text-[11px] text-muted-foreground font-medium">Vendors</p>
             <p className="text-lg font-black mt-0.5">{v.vendorCount}</p>
           </div>
         </div>
@@ -292,19 +290,19 @@ function VendorCard({ vendor: v, delay }: { vendor: any; delay: number }) {
 
 function AlertPill({ type, title, desc, time }: { type: "warning" | "error" | "success"; title: string; desc: string; time: string }) {
   const cfg = {
-    warning: { icon: AlertTriangle, color: "text-orange-400", border: "border-orange-400/20", bg: "bg-orange-400/5" },
-    error: { icon: XCircle, color: "text-red-400", border: "border-red-400/20", bg: "bg-red-400/5" },
-    success: { icon: CheckCircle2, color: "text-emerald-400", border: "border-emerald-400/20", bg: "bg-emerald-400/5" },
+    warning: { icon: AlertTriangle, color: "text-brand-ink", border: "border-brand/20", bg: "bg-brand/5" },
+    error: { icon: XCircle, color: "text-danger-ink", border: "border-danger-ink/20", bg: "bg-danger-ink/5" },
+    success: { icon: CheckCircle2, color: "text-success-ink", border: "border-success/20", bg: "bg-success/5" },
   }
   const { icon: Icon, color, border, bg } = cfg[type]
   return (
     <div className={`flex items-start gap-3 p-3 rounded-xl border ${border} ${bg}`}>
       <Icon size={14} className={`${color} mt-0.5 shrink-0`} />
       <div className="flex-1 min-w-0">
-        <p className="text-xs font-bold text-white leading-tight">{title}</p>
-        <p className="text-[10px] text-white/40 mt-0.5 leading-snug">{desc}</p>
+        <p className="text-xs font-bold text-foreground leading-tight">{title}</p>
+        <p className="text-[10px] text-muted-foreground mt-0.5 leading-snug">{desc}</p>
       </div>
-      <span className="text-[10px] text-white/20 shrink-0 mt-0.5">{time}</span>
+      <span className="text-[10px] text-muted-foreground shrink-0 mt-0.5">{time}</span>
     </div>
   )
 }

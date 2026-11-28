@@ -13,10 +13,10 @@ import {
   SearchCheck,
   ShieldCheck,
   Wallet,
-  type LucideIcon,
-} from "lucide-react"
+  type AppIcon,
+} from "@/components/icons"
 
-type Item = { icon: LucideIcon; key: string }
+type Item = { icon: AppIcon; key: string }
 type Group = { key: "traveler" | "company" | "operations"; items: Item[] }
 
 const groups: Group[] = [
@@ -50,22 +50,22 @@ export function TravelSection() {
   const t = useTranslations("landing.travel")
 
   return (
-    <section id="travel" className="relative scroll-mt-20 overflow-hidden border-t border-white/[0.05] bg-surface-raised py-24 sm:py-32">
+    <section id="travel" className="relative scroll-mt-20 overflow-hidden border-t border-border bg-surface-raised py-24 sm:py-32">
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-        <SectionHeading eyebrow={t("eyebrow")} title={t("title")} className="mb-16" />
+        <SectionHeading title={t("title")} className="mb-16" />
 
         {/* Open three-column layout: role columns separated by hairlines instead of boxed cards */}
-        <div className="grid gap-y-14 border-t border-white/[0.08] lg:grid-cols-3">
+        <div className="grid gap-y-14 border-t border-border lg:grid-cols-3">
           {groups.map((group, gi) => (
             <FadeContent
               key={group.key}
               delay={gi * 90}
-              className="pt-10 lg:px-10 lg:first:ps-0 lg:last:pe-0 lg:[&:not(:first-child)]:border-s lg:[&:not(:first-child)]:border-white/[0.08]"
+              className="pt-10 lg:px-10 lg:first:ps-0 lg:last:pe-0 lg:[&:not(:first-child)]:border-s lg:[&:not(:first-child)]:border-border"
             >
-              <p className="text-xs font-medium uppercase tracking-[0.14em] text-primary">
+              <p className="text-xs font-medium text-brand-ink">
                 {t(`groups.${group.key}.label`)}
               </p>
-              <h3 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-white">
+              <h3 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-foreground">
                 {t(`groups.${group.key}.title`)}
               </h3>
 
@@ -76,10 +76,10 @@ export function TravelSection() {
                       <item.icon className="h-[18px] w-[18px]" aria-hidden="true" />
                     </div>
                     <div>
-                      <h4 className="text-base font-semibold text-white">
+                      <h4 className="text-base font-semibold text-foreground">
                         {t(`groups.${group.key}.items.${item.key}.title`)}
                       </h4>
-                      <p className="mt-1.5 text-[15px] leading-6 text-white/65">
+                      <p className="mt-1.5 text-[15px] leading-6 text-fg-secondary">
                         {t(`groups.${group.key}.items.${item.key}.description`)}
                       </p>
                     </div>

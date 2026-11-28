@@ -1,6 +1,6 @@
 "use client"
 
-import { BarChart3, GitBranch } from "lucide-react"
+import { BarChart3, GitBranch } from "@/components/icons"
 import { motion } from "framer-motion"
 
 const bullets = [
@@ -18,7 +18,7 @@ const bullets = [
 
 export function GhostSeatSection() {
   return (
-    <section id="predictive-logic" className="py-24 sm:py-32 bg-[#0a0d16] border-t border-white/[0.04] overflow-hidden">
+    <section id="predictive-logic" className="py-24 sm:py-32 bg-background border-t border-border overflow-hidden">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
 
@@ -30,8 +30,8 @@ export function GhostSeatSection() {
             transition={{ duration: 0.7, ease: "easeOut" }}
             className="relative order-2 lg:order-1"
           >
-            <div className="absolute -inset-6 bg-blue-600/4 rounded-3xl blur-3xl" />
-            <div className="relative rounded-2xl border border-white/[0.06] bg-white/[0.02] overflow-hidden" style={{ height: '380px' }}>
+            <div className="absolute -inset-6 bg-info/4 rounded-2xl blur-3xl" />
+            <div className="relative rounded-2xl border border-border bg-card overflow-hidden" style={{ height: '380px' }}>
               <svg viewBox="0 0 560 380" className="w-full h-full">
                 <defs>
                   <filter id="yieldGlow">
@@ -43,8 +43,8 @@ export function GhostSeatSection() {
                     <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
                   </filter>
                   <linearGradient id="barFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#fe8503" stopOpacity="0.9" />
-                    <stop offset="100%" stopColor="#fe8503" stopOpacity="0.2" />
+                    <stop offset="0%" stopColor="#e8692e" stopOpacity="0.9" />
+                    <stop offset="100%" stopColor="#e8692e" stopOpacity="0.2" />
                   </linearGradient>
                   <linearGradient id="barFillDim" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="rgba(255,255,255,0.15)" />
@@ -92,7 +92,7 @@ export function GhostSeatSection() {
 
                 {/* Divider */}
                 <line x1="370" y1="40" x2="370" y2="330" stroke="rgba(255,255,255,0.05)" strokeWidth="1" strokeDasharray="4 3" />
-                <text x="375" y="55" fill="rgba(254,133,3,0.35)" fontSize="9" fontFamily="monospace" letterSpacing="1">AFTER TRAFLINQ</text>
+                <text x="375" y="55" fill="rgba(232,105,46,0.35)" fontSize="9" fontFamily="monospace" letterSpacing="1">AFTER TRAFLINQ</text>
 
                 {/* Optimized bars — after */}
                 {[
@@ -112,7 +112,7 @@ export function GhostSeatSection() {
                       style={{ transformOrigin: `${bar.x + 14}px 310px` }}
                     />
                     <text x={bar.x + 14} y="328" textAnchor="middle"
-                      fill="rgba(254,133,3,0.4)" fontSize="9" fontFamily="monospace">{bar.label}</text>
+                      fill="rgba(232,105,46,0.4)" fontSize="9" fontFamily="monospace">{bar.label}</text>
                   </g>
                 ))}
 
@@ -126,7 +126,7 @@ export function GhostSeatSection() {
                     key={i}
                     x={bar.x + 14} y={310 - bar.h - 8}
                     textAnchor="middle"
-                    fill="#fe8503" fontSize="11" fontWeight="bold" fontFamily="monospace"
+                    fill="#e8692e" fontSize="11" fontWeight="bold" fontFamily="monospace"
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
@@ -150,7 +150,7 @@ export function GhostSeatSection() {
               </svg>
 
               <div className="absolute bottom-3 right-4">
-                <span className="text-[9px] text-white/20 tracking-widest uppercase font-mono">Occupancy Analysis — Q2 2026</span>
+                <span className="text-[11px] text-muted-foreground font-mono">Occupancy Analysis — Q2 2026</span>
               </div>
             </div>
           </motion.div>
@@ -163,12 +163,10 @@ export function GhostSeatSection() {
             transition={{ duration: 0.7, ease: "easeOut", delay: 0.15 }}
             className="order-1 lg:order-2"
           >
-            <span className="text-xs text-primary/60 tracking-widest uppercase font-medium">Core Pillar 02</span>
-            <p className="mt-2 text-sm text-white/30 tracking-wide">Predictive Logic</p>
-            <h2 className="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl leading-tight">
+            <h2 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl leading-tight">
               Engineered for Yield.
             </h2>
-            <p className="mt-6 text-lg leading-8 text-white/45">
+            <p className="mt-6 text-lg leading-8 text-muted-foreground">
               Our system ensures your transit resources are utilized at their highest potential. By aligning capacity with real-time demand, Traflinq mitigates the cost of vacancy before it impacts your bottom line.
             </p>
 
@@ -182,12 +180,12 @@ export function GhostSeatSection() {
                   transition={{ duration: 0.5, delay: 0.1 + i * 0.15 }}
                   className="flex gap-4"
                 >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 border border-primary/20">
-                    <item.icon className="h-5 w-5 text-primary" />
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 border border-brand/20">
+                    <item.icon className="h-5 w-5 text-brand-ink" />
                   </div>
                   <div>
-                    <h3 className="text-base font-semibold text-white">{item.title}</h3>
-                    <p className="mt-1 text-sm text-white/40">{item.description}</p>
+                    <h3 className="text-base font-semibold text-foreground">{item.title}</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">{item.description}</p>
                   </div>
                 </motion.div>
               ))}

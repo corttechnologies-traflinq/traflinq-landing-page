@@ -13,7 +13,7 @@ import {
   Loader2,
   Play,
   ShieldCheck,
-} from "lucide-react"
+} from "@/components/icons"
 
 type TrialResponse = {
   data: {
@@ -84,14 +84,13 @@ function VideoEmbed({ tab }: { tab: VideoTab }) {
 
   if (!embedUrl) {
     return (
-      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/[0.07] bg-[#0c0f1a] flex items-center justify-center">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent pointer-events-none" />
+      <div className="dark relative aspect-video w-full overflow-hidden rounded-xl border border-border bg-[#111111] flex items-center justify-center">
         <div className="relative z-10 flex flex-col items-center gap-3 px-6 text-center">
-          <div className="relative flex h-14 w-14 items-center justify-center rounded-full border border-primary/30 bg-primary/10">
-            <div className="absolute inset-0 animate-ping rounded-full border border-primary/20 opacity-40" />
-            <Play className="ml-0.5 h-6 w-6 fill-primary text-primary" />
+          <div className="relative flex h-14 w-14 items-center justify-center rounded-full border border-brand/30 bg-brand/10">
+            <div className="absolute inset-0 animate-ping rounded-full border border-brand/20 opacity-40" />
+            <Play className="ml-0.5 h-6 w-6 fill-brand text-brand-ink" />
           </div>
-          <span className="text-[11px] font-bold uppercase tracking-widest text-white/40">
+          <span className="text-[11px] font-medium text-muted-foreground">
             {t("placeholder")}
           </span>
         </div>
@@ -101,7 +100,7 @@ function VideoEmbed({ tab }: { tab: VideoTab }) {
 
   if (isDirectVideoUrl(embedUrl)) {
     return (
-      <div className="aspect-video w-full overflow-hidden rounded-xl border border-white/[0.07] bg-black">
+      <div className="aspect-video w-full overflow-hidden rounded-xl border border-border bg-black">
         <video
           key={tab}
           src={embedUrl}
@@ -115,7 +114,7 @@ function VideoEmbed({ tab }: { tab: VideoTab }) {
   }
 
   return (
-    <div className="aspect-video w-full overflow-hidden rounded-xl border border-white/[0.07] bg-black">
+    <div className="aspect-video w-full overflow-hidden rounded-xl border border-border bg-black">
       <iframe
         key={tab}
         src={toEmbedSrc(embedUrl)}
@@ -216,10 +215,10 @@ export function ExploreGate() {
   }
 
   const inputCls =
-    "rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-primary/50 focus:bg-white/[0.05] transition-all w-full"
+    "rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-brand/50 focus:bg-subtle transition-all w-full"
 
   return (
-    <section className="py-16 sm:py-24 bg-[#080b14] border-t border-white/[0.04] overflow-hidden">
+    <section className="py-16 sm:py-24 bg-background border-t border-border overflow-hidden">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Hero */}
         <motion.div
@@ -228,10 +227,10 @@ export function ExploreGate() {
           transition={{ duration: 0.5 }}
           className="max-w-3xl"
         >
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-tight">
             {t("title")}
           </h1>
-          <p className="mt-4 text-sm sm:text-base text-white/45 leading-relaxed">
+          <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
             {t("subtitle")}
           </p>
         </motion.div>
@@ -243,9 +242,9 @@ export function ExploreGate() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-8 sm:p-10"
+            className="rounded-2xl border border-border bg-card p-8 sm:p-10"
           >
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
               {t("formTitle")}
             </h2>
 
@@ -253,7 +252,7 @@ export function ExploreGate() {
               <form className="mt-8 flex flex-col gap-5" onSubmit={onSubmit}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-[11px] font-bold uppercase tracking-widest text-white/40">{t("fields.name")}</label>
+                    <label className="text-[11px] font-medium text-muted-foreground">{t("fields.name")}</label>
                     <input
                       value={form.name}
                       onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
@@ -264,9 +263,9 @@ export function ExploreGate() {
                   </div>
                   <div className="flex flex-col gap-1.5">
                     <div className="flex items-center justify-between">
-                      <label className="text-[11px] font-bold uppercase tracking-widest text-white/40">{t("fields.email")}</label>
+                      <label className="text-[11px] font-medium text-muted-foreground">{t("fields.email")}</label>
                       {emailVerified && (
-                        <span className="flex items-center gap-1 text-[10px] font-bold text-green-400 uppercase tracking-widest">
+                        <span className="flex items-center gap-1 text-[11px] font-medium text-success-ink">
                           <Check className="h-3 w-3" />
                           {tOtp("verified")}
                         </span>
@@ -288,7 +287,7 @@ export function ExploreGate() {
                           type="button"
                           onClick={sendOtp}
                           disabled={otpLoading || otpCountdown > 0 || !form.email}
-                          className="whitespace-nowrap flex-shrink-0 px-4 py-3 rounded-xl bg-primary/10 border border-primary/20 text-primary text-sm font-bold hover:bg-primary/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                          className="whitespace-nowrap flex-shrink-0 px-4 py-3 rounded-xl bg-brand/10 border border-brand/20 text-brand-ink text-sm font-bold hover:bg-brand/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
                         >
                           {otpLoading ? (
                             <Loader2 className="h-4 w-4 animate-spin" />
@@ -303,11 +302,11 @@ export function ExploreGate() {
                       )}
                     </div>
                     {otpError ? (
-                      <span className="text-xs text-red-400 mt-1">{otpError}</span>
+                      <span className="text-xs text-danger-ink mt-1">{otpError}</span>
                     ) : (
                       !emailVerified &&
                       otpSent && (
-                        <span className="text-xs text-primary/80 mt-1">{tOtp("sent")}</span>
+                        <span className="text-xs text-brand-ink mt-1">{tOtp("sent")}</span>
                       )
                     )}
                     {!emailVerified && otpSent && (
@@ -321,7 +320,7 @@ export function ExploreGate() {
                           value={otpValue}
                           onChange={(e) => setOtpValue(e.target.value.replace(/\D/g, "").slice(0, 6))}
                           placeholder={tOtp("otpPlaceholder")}
-                          className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-primary/50 focus:bg-white/[0.05] transition-all flex-1 ltr-content tracking-widest text-center text-lg"
+                          className="rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-brand/50 focus:bg-subtle transition-all flex-1 ltr-content tracking-widest text-center text-lg"
                           dir="ltr"
                           maxLength={6}
                         />
@@ -329,7 +328,7 @@ export function ExploreGate() {
                           type="button"
                           onClick={verifyOtp}
                           disabled={otpLoading || otpValue.length !== 6}
-                          className="px-6 py-3 rounded-xl bg-primary text-white text-sm font-bold hover:bg-primary/90 disabled:opacity-50 transition-all"
+                          className="px-6 py-3 rounded-xl bg-primary text-foreground text-sm font-bold hover:bg-brand/90 disabled:opacity-50 transition-all"
                         >
                           {otpLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : tOtp("confirm")}
                         </button>
@@ -340,7 +339,7 @@ export function ExploreGate() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-[11px] font-bold uppercase tracking-widest text-white/40">{t("fields.role")}</label>
+                    <label className="text-[11px] font-medium text-muted-foreground">{t("fields.role")}</label>
                     <input
                       value={form.role}
                       onChange={(e) => setForm((p) => ({ ...p, role: e.target.value }))}
@@ -349,7 +348,7 @@ export function ExploreGate() {
                     />
                   </div>
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-[11px] font-bold uppercase tracking-widest text-white/40">{t("fields.organization")}</label>
+                    <label className="text-[11px] font-medium text-muted-foreground">{t("fields.organization")}</label>
                     <input
                       value={form.organization}
                       onChange={(e) => setForm((p) => ({ ...p, organization: e.target.value }))}
@@ -361,19 +360,19 @@ export function ExploreGate() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-[11px] font-bold uppercase tracking-widest text-white/40">{t("fields.country")}</label>
+                    <label className="text-[11px] font-medium text-muted-foreground">{t("fields.country")}</label>
                     <select
                       value={form.country}
                       onChange={(e) => setForm((p) => ({ ...p, country: e.target.value as PhoneCountry, phone: sanitizePhoneInput(p.phone, e.target.value as PhoneCountry) }))}
-                      className="rounded-xl border border-white/10 bg-[#0d1018] px-4 py-3 text-sm text-white focus:outline-none focus:border-primary/50 transition-all appearance-none w-full cursor-pointer"
+                      className="rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground focus:outline-none focus:border-brand/50 transition-all appearance-none w-full cursor-pointer"
                     >
                       {COUNTRIES.map((c) => (
-                        <option key={c} value={c} className="bg-[#0d1018]">{c}</option>
+                        <option key={c} value={c} className="bg-card">{c}</option>
                       ))}
                     </select>
                   </div>
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-[11px] font-bold uppercase tracking-widest text-white/40">{t("fields.phone")}</label>
+                    <label className="text-[11px] font-medium text-muted-foreground">{t("fields.phone")}</label>
                     <input
                       value={form.phone}
                       onChange={(e) => setForm((p) => ({ ...p, phone: sanitizePhoneInput(e.target.value, phoneCountry) }))}
@@ -388,7 +387,7 @@ export function ExploreGate() {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label className="text-[11px] font-bold uppercase tracking-widest text-white/40">{t("fields.modules")}</label>
+                  <label className="text-[11px] font-medium text-muted-foreground">{t("fields.modules")}</label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {MODULE_OPTIONS.map((opt) => {
                       const selected = form.modules === opt.value
@@ -399,14 +398,14 @@ export function ExploreGate() {
                           onClick={() => setForm((p) => ({ ...p, modules: opt.value }))}
                           className={`rounded-xl border px-4 py-3 text-left transition-all ${
                             selected
-                              ? "border-primary/60 bg-primary/10"
-                              : "border-white/10 bg-white/[0.03] hover:border-white/20"
+                              ? "border-brand/60 bg-brand/10"
+                              : "border-border bg-card hover:border-line-strong"
                           }`}
                         >
-                          <div className={`text-sm font-bold ${selected ? "text-primary" : "text-white"}`}>
+                          <div className={`text-sm font-bold ${selected ? "text-brand-ink" : "text-foreground"}`}>
                             {t(`modules.${opt.labelKey}`)}
                           </div>
-                          <div className="mt-1 text-xs text-white/40 leading-snug">
+                          <div className="mt-1 text-xs text-muted-foreground leading-snug">
                             {t(`modules.${opt.hintKey}`)}
                           </div>
                         </button>
@@ -416,7 +415,7 @@ export function ExploreGate() {
                 </div>
 
                 {error && (
-                  <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-100">
+                  <div className="rounded-xl border border-danger-ink/20 bg-danger-ink/10 px-4 py-3 text-sm text-danger-ink">
                     {error}
                   </div>
                 )}
@@ -424,22 +423,22 @@ export function ExploreGate() {
                 <Button
                   type="submit"
                   disabled={submitting || !emailVerified}
-                  className="mt-2 bg-primary text-white hover:bg-primary/90 h-11 font-bold"
+                  className="mt-2 bg-primary text-foreground hover:bg-brand/90 h-11 font-bold"
                 >
                   {submitting ? "…" : t("cta")}
                 </Button>
               </form>
             ) : (
               <div className="mt-8">
-                <div className="rounded-xl border border-primary/20 bg-primary/[0.05] p-5">
-                  <div className="text-lg font-bold text-white">{t("successTitle")}</div>
-                  <div className="mt-1 text-sm text-white/50">{t("successSubtitle")}</div>
+                <div className="rounded-xl border border-brand/20 bg-brand/[0.05] p-5">
+                  <div className="text-lg font-bold text-foreground">{t("successTitle")}</div>
+                  <div className="mt-1 text-sm text-muted-foreground">{t("successSubtitle")}</div>
                 </div>
                 <div className="mt-6 flex flex-col sm:flex-row gap-3">
                   <a href={portalLoginUrl} className="inline-flex" target="_blank" rel="noopener noreferrer">
                     <Button
                       variant="outline"
-                      className="border-primary/30 text-primary hover:bg-primary hover:text-white hover:border-primary h-11 font-bold"
+                      className="border-brand/30 text-brand-ink hover:bg-primary hover:text-foreground hover:border-brand h-11 font-bold"
                     >
                       {t("goToLogin")}
                     </Button>
@@ -452,7 +451,7 @@ export function ExploreGate() {
                   >
                     <Button
                       variant="outline"
-                      className="border-white/10 text-white/70 hover:bg-white/5 h-11 font-bold"
+                      className="border-border text-fg-secondary hover:bg-subtle h-11 font-bold"
                     >
                       {t("bookDemo")}
                     </Button>
@@ -467,7 +466,7 @@ export function ExploreGate() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-8 sm:p-10"
+            className="rounded-2xl border border-border bg-card p-8 sm:p-10"
           >
             <div className="flex flex-col sm:flex-row gap-2">
               {(["pool", "shuttle"] as const).map((tab) => {
@@ -479,8 +478,8 @@ export function ExploreGate() {
                     onClick={() => setActiveTab(tab)}
                     className={`flex-1 rounded-xl border px-4 py-3 text-sm font-bold transition-all ${
                       selected
-                        ? "border-primary/60 bg-primary/10 text-primary"
-                        : "border-white/10 bg-white/[0.03] text-white/60 hover:border-white/20 hover:text-white"
+                        ? "border-brand/60 bg-brand/10 text-brand-ink"
+                        : "border-border bg-card text-fg-secondary hover:border-line-strong hover:text-foreground"
                     }`}
                   >
                     {t(`video.tabs.${tab}`)}
@@ -498,10 +497,10 @@ export function ExploreGate() {
                 transition={{ duration: 0.25 }}
                 className="mt-6"
               >
-                <h3 className="text-lg font-bold text-white tracking-tight">
+                <h3 className="text-lg font-bold text-foreground tracking-tight">
                   {t(`video.${activeTab}.heading`)}
                 </h3>
-                <p className="mt-3 text-sm text-white/45 leading-relaxed">
+                <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
                   {t(`video.${activeTab}.description`)}
                 </p>
                 <div className="mt-6">
@@ -520,7 +519,7 @@ export function ExploreGate() {
           transition={{ duration: 0.6 }}
           className="mt-20 sm:mt-28"
         >
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white text-center">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground text-center">
             {t("benefits.title")}
           </h2>
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -529,13 +528,13 @@ export function ExploreGate() {
               return (
                 <div
                   key={key}
-                  className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-8 text-center md:text-start"
+                  className="rounded-2xl border border-border bg-card p-8 text-center md:text-start"
                 >
-                  <div className="mx-auto md:mx-0 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 border border-primary/20">
-                    <Icon className="h-6 w-6 text-primary" />
+                  <div className="mx-auto md:mx-0 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10 border border-brand/20">
+                    <Icon className="h-6 w-6 text-brand-ink" />
                   </div>
-                  <h3 className="mt-5 text-lg font-bold text-white">{t(`benefits.${key}.title`)}</h3>
-                  <p className="mt-3 text-sm text-white/45 leading-relaxed">
+                  <h3 className="mt-5 text-lg font-bold text-foreground">{t(`benefits.${key}.title`)}</h3>
+                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
                     {t(`benefits.${key}.description`)}
                   </p>
                 </div>

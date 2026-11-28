@@ -1,10 +1,10 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
-import { Linkedin, Facebook } from "lucide-react"
+import { Linkedin, Facebook } from "@/components/icons"
 import { useTranslations } from "next-intl"
 import { usePathname } from "next/navigation"
+import { BrandLogo } from "@/components/brand-logo"
 
 export function Footer() {
   const t = useTranslations("landing.footer")
@@ -43,23 +43,16 @@ export function Footer() {
   ]
 
   return (
-    <footer className="border-t border-white/[0.06] bg-surface-sunken">
+    <footer className="border-t border-border bg-surface-sunken">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
 
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-12">
 
           <div className="lg:max-w-[280px] shrink-0">
             <Link href={`${basePath}/#home`} aria-label={tCommon("misc.brandAlt")} className="inline-block -ms-4">
-              <Image
-                src="/traflinq_dark_no_tagline-Photoroom.png"
-                alt={tCommon("misc.brandAlt")}
-                width={240}
-                height={60}
-                className="h-16 w-auto"
-                style={{ width: "auto" }}
-              />
+              <BrandLogo alt={tCommon("misc.brandAlt")} className="h-16" />
             </Link>
-            <p className="mt-3 text-sm leading-relaxed text-white/60">
+            <p className="mt-3 text-sm leading-relaxed text-fg-secondary">
               {t("tagline")}
             </p>
             <div className="mt-5 flex items-center gap-3">
@@ -67,7 +60,7 @@ export function Footer() {
                 href="https://www.linkedin.com/company/traflinq/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="focus-ring flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.1] bg-white/[0.03] text-white/65 transition-colors hover:border-white/25 hover:text-white"
+                className="focus-ring flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-card text-fg-secondary transition-colors hover:border-line-strong hover:text-foreground"
                 aria-label={t("social.linkedin")}
               >
                 <Linkedin className="h-4 w-4" />
@@ -76,7 +69,7 @@ export function Footer() {
                 href="https://www.facebook.com/profile.php?id=61589084191213"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="focus-ring flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.1] bg-white/[0.03] text-white/65 transition-colors hover:border-white/25 hover:text-white"
+                className="focus-ring flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-card text-fg-secondary transition-colors hover:border-line-strong hover:text-foreground"
                 aria-label={t("social.facebook")}
               >
                 <Facebook className="h-4 w-4" />
@@ -87,13 +80,13 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:gap-16">
             {footerColumns.map((col) => (
               <div key={col.heading}>
-                <p className="mb-4 text-xs font-medium uppercase tracking-[0.14em] text-white/50">{col.heading}</p>
+                <p className="mb-4 text-xs font-medium text-muted-foreground">{col.heading}</p>
                 <ul className="space-y-3">
                   {col.links.map((link) => (
                     <li key={link.name}>
                       <Link
                         href={link.href}
-                        className="focus-ring rounded-sm text-sm leading-snug text-white/65 transition-colors hover:text-white"
+                        className="focus-ring rounded-sm text-sm leading-snug text-fg-secondary transition-colors hover:text-foreground"
                         {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       >
                         {link.name}
@@ -106,12 +99,12 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-white/50">
+        <div className="mt-16 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-muted-foreground">
             {t("copyright", { year: new Date().getFullYear() })}
           </p>
           <div className="flex items-center gap-6">
-            <Link href={`${basePath}/privacy`} className="focus-ring rounded-sm text-xs text-white/50 transition-colors hover:text-white">
+            <Link href={`${basePath}/privacy`} className="focus-ring rounded-sm text-xs text-muted-foreground transition-colors hover:text-foreground">
               {t("privacyPolicy")}
             </Link>
           </div>

@@ -13,10 +13,10 @@ const CLIENTS = [
 
 export function ClienteleSection() {
   return (
-    <section className="py-24 bg-[#080b14] border-t border-white/[0.04]">
+    <section className="py-24 bg-background border-t border-border">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="text-center mb-12">
-          <p className="text-xs text-white/20 tracking-widest uppercase font-medium">
+          <p className="text-xs text-muted-foreground font-medium">
             Trusted by Industry Leaders
           </p>
         </div>
@@ -32,7 +32,7 @@ export function ClienteleSection() {
               className="h-8 flex items-center"
             >
               {/* This is a placeholder structure for future logos */}
-              <span className="text-xl font-bold tracking-tighter text-white opacity-50">
+              <span className="text-xl font-bold tracking-tighter text-foreground opacity-50">
                 {client.name.split(' ').map(w => w[0]).join('')}
                 <span className="text-xs tracking-normal font-medium opacity-40 ml-1">
                   {client.name}

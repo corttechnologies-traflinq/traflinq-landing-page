@@ -7,7 +7,7 @@ import {
   Receipt, ShieldCheck, AlertCircle, Download,
   Filter, CheckCircle2, XCircle, Zap, TrendingDown,
   MapPin, Navigation, Clock, Star, ChevronRight
-} from "lucide-react"
+} from "@/components/icons"
 
 const TRIPS = [
   {
@@ -52,7 +52,7 @@ const PRICING_TIERS = [
   { tier: "Bronze", compliance: "< 80%", rate: "PKR 420 / km", color: "#cd7f32", active: false },
   { tier: "Silver", compliance: "80 – 89%", rate: "PKR 350 / km", color: "#9ca3af", active: false },
   { tier: "Gold", compliance: "90 – 95%", rate: "PKR 285 / km", color: "#eab308", active: true },
-  { tier: "Platinum", compliance: "> 95%", rate: "PKR 210 / km", color: "#a78bfa", active: false },
+  { tier: "Platinum", compliance: "> 95%", rate: "PKR 210 / km", color: "#b072e0", active: false },
 ]
 
 export default function BillingTransparencyDemo() {
@@ -64,23 +64,23 @@ export default function BillingTransparencyDemo() {
 
         {/* KPI Strip */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <BillingKpi icon={ShieldCheck} label="Integrity Score" value="94.2" unit="/ 100" color="text-emerald-400" bg="bg-emerald-400/10" />
-          <BillingKpi icon={AlertCircle} label="Recovered MTD" value="PKR 1.2M" color="text-[#fe8503]" bg="bg-[#fe8503]/10" />
-          <BillingKpi icon={XCircle} label="Flagged Trips" value="23" unit="/ 186" color="text-orange-400" bg="bg-orange-400/10" />
-          <BillingKpi icon={TrendingDown} label="Overbilling Rate" value="4.8%" unit="↓ from 18.2%" color="text-blue-400" bg="bg-blue-400/10" />
+          <BillingKpi icon={ShieldCheck} label="Integrity Score" value="94.2" unit="/ 100" color="text-success-ink" bg="bg-success/10" />
+          <BillingKpi icon={AlertCircle} label="Recovered MTD" value="PKR 1.2M" color="text-brand-ink" bg="bg-brand/10" />
+          <BillingKpi icon={XCircle} label="Flagged Trips" value="23" unit="/ 186" color="text-brand-ink" bg="bg-brand/10" />
+          <BillingKpi icon={TrendingDown} label="Overbilling Rate" value="4.8%" unit="↓ from 18.2%" color="text-info-ink" bg="bg-info/10" />
         </div>
 
         {/* Performance-Linked Pricing Tiers */}
-        <div className="bg-[#0d1120] border border-white/10 rounded-[2rem] p-8 shadow-[0_2px_16px_rgba(0,0,0,0.4)] hover:shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition-all duration-200">
+        <div className="bg-card border border-border rounded-[14px] p-8 shadow-[var(--shadow-card)] hover:shadow-[0_4px_12px_rgba(24,24,27,0.08)] transition-all duration-200">
           <div className="flex items-start justify-between mb-8">
             <div>
               <h3 className="font-bold text-lg flex items-center gap-2">
-                <Star size={18} className="text-[#fe8503]" />
+                <Star size={18} className="text-brand-ink" />
                 Performance-Linked Pricing
               </h3>
-              <p className="text-xs text-white/30 mt-1 font-medium">Vendor rates auto-adjust monthly based on compliance & audit integrity</p>
+              <p className="text-xs text-muted-foreground mt-1 font-medium">Vendor rates auto-adjust monthly based on compliance & audit integrity</p>
             </div>
-            <span className="text-[10px] bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 px-4 py-2 rounded-full font-black uppercase tracking-widest">
+            <span className="text-[11px] bg-warning/10 text-warning-ink border border-warning/20 px-4 py-2 rounded-full font-medium">
               Current: Gold Tier
             </span>
           </div>
@@ -89,25 +89,25 @@ export default function BillingTransparencyDemo() {
             {PRICING_TIERS.map((t) => (
               <div key={t.tier}
                 className={`relative rounded-[1.5rem] border p-6 transition-all ${t.active
-                  ? "border-yellow-500/40 bg-yellow-500/5 shadow-lg shadow-yellow-500/5"
-                  : "border-white/5 bg-white/[0.02]"}`}>
+                  ? "border-warning/40 bg-warning/5 shadow-[var(--shadow-card)]"
+                  : "border-border bg-card"}`}>
                 {t.active && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-yellow-500 text-[#080b14] text-[9px] font-black uppercase tracking-widest px-4 py-1 rounded-full shadow-lg">
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-warning text-[#0b0b0b] text-[11px] font-medium px-4 py-1 rounded-full shadow-[var(--shadow-card)]">
                     Current
                   </div>
                 )}
                 <div className="h-10 w-10 rounded-xl flex items-center justify-center mb-5" style={{ background: `${t.color}20` }}>
                   <Star size={16} style={{ color: t.color }} />
                 </div>
-                <p className="font-black text-sm mb-1 uppercase tracking-wider" style={{ color: t.color }}>{t.tier}</p>
-                <p className="text-[10px] text-white/30 mb-4 font-bold uppercase tracking-widest">{t.compliance} compliance</p>
+                <p className="font-medium text-sm mb-1" style={{ color: t.color }}>{t.tier}</p>
+                <p className="text-[11px] text-muted-foreground mb-4 font-medium">{t.compliance} compliance</p>
                 <p className="text-2xl font-black tracking-tight">{t.rate}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-6 flex items-center gap-3 text-[11px] text-white/30 font-medium">
-            <Zap size={14} className="text-[#fe8503] shrink-0" />
+          <div className="mt-6 flex items-center gap-3 text-[11px] text-muted-foreground font-medium">
+            <Zap size={14} className="text-brand-ink shrink-0" />
             Traflinq automatically applies the correct tier rate at invoice generation — no manual intervention.
           </div>
         </div>
@@ -116,17 +116,17 @@ export default function BillingTransparencyDemo() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
           {/* Table */}
-          <div className="lg:col-span-2 bg-[#0d1120] border border-white/10 rounded-[2rem] overflow-hidden shadow-[0_2px_16px_rgba(0,0,0,0.4)]">
-            <div className="p-7 border-b border-white/5 flex items-center justify-between">
+          <div className="lg:col-span-2 bg-card border border-border rounded-[14px] overflow-hidden shadow-[var(--shadow-card)]">
+            <div className="p-7 border-b border-border flex items-center justify-between">
               <h3 className="font-bold text-base flex items-center gap-2">
-                <Receipt size={18} className="text-[#fe8503]" />
+                <Receipt size={18} className="text-brand-ink" />
                 Automated Audit Log
               </h3>
               <div className="flex gap-2">
-                <button className="h-10 px-4 rounded-xl bg-white/5 border border-white/10 text-[10px] font-black uppercase tracking-widest hover:bg-white/10 flex items-center gap-2 transition-colors">
+                <button className="h-10 px-4 rounded-xl bg-subtle border border-border text-[11px] font-medium hover:bg-muted flex items-center gap-2 transition-colors">
                   <Filter size={13} /> Filter
                 </button>
-                <button className="h-10 px-4 rounded-xl bg-[#fe8503] text-[#080b14] text-[10px] font-black uppercase tracking-widest flex items-center gap-2 hover:scale-[1.02] transition-transform shadow-lg shadow-[#fe8503]/20">
+                <button className="h-10 px-4 rounded-xl bg-primary text-primary-foreground text-[11px] font-medium flex items-center gap-2 hover:scale-[1.02] transition-transform shadow-[var(--shadow-card)]">
                   <Download size={13} /> Export
                 </button>
               </div>
@@ -135,7 +135,7 @@ export default function BillingTransparencyDemo() {
             <div className="overflow-x-auto">
               <table className="w-full text-left">
                 <thead>
-                  <tr className="text-[9px] uppercase tracking-widest font-black text-white/20 border-b border-white/5">
+                  <tr className="text-[11px] font-medium text-muted-foreground border-b border-border">
                     <th className="px-8 py-4">Trip ID</th>
                     <th className="px-8 py-4">Vendor</th>
                     <th className="px-8 py-4">Route</th>
@@ -145,7 +145,7 @@ export default function BillingTransparencyDemo() {
                     <th className="px-8 py-4 text-right">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/[0.04]">
+                <tbody className="divide-y divide-border">
                   {TRIPS.map((trip) => {
                     const isFlagged = trip.status === "flagged"
                     const isSelected = selected?.id === trip.id
@@ -153,30 +153,30 @@ export default function BillingTransparencyDemo() {
                       <tr
                         key={trip.id}
                         onClick={() => trip.detail ? setSelected(isSelected ? null : trip) : null}
-                        className={`group transition-all duration-200 ${trip.detail ? "cursor-pointer" : ""} ${isSelected ? "bg-[#fe8503]/5" : "hover:bg-white/[0.02]"}`}
+                        className={`group transition-all duration-200 ${trip.detail ? "cursor-pointer" : ""} ${isSelected ? "bg-brand/5" : "hover:bg-card"}`}
                       >
-                        <td className="px-8 py-5 text-xs font-mono font-black text-white/70">
+                        <td className="px-8 py-5 text-xs font-mono font-black text-fg-secondary">
                           <div className="flex items-center gap-1.5">
                             {trip.id}
-                            {trip.detail && <ChevronRight size={11} className="text-[#fe8503] opacity-0 group-hover:opacity-100 transition-opacity" />}
+                            {trip.detail && <ChevronRight size={11} className="text-brand-ink opacity-0 group-hover:opacity-100 transition-opacity" />}
                           </div>
                         </td>
                         <td className="px-8 py-5">
                           <div className="flex items-center gap-3">
-                            <div className="h-7 w-7 rounded-lg bg-white/5 flex items-center justify-center text-[10px] font-black text-white/40 border border-white/5">{trip.vendor[0]}</div>
-                            <span className="text-xs text-white/50 font-bold">{trip.vendor}</span>
+                            <div className="h-7 w-7 rounded-lg bg-subtle flex items-center justify-center text-[10px] font-black text-muted-foreground border border-border">{trip.vendor[0]}</div>
+                            <span className="text-xs text-muted-foreground font-bold">{trip.vendor}</span>
                           </div>
                         </td>
-                        <td className="px-8 py-5 text-[11px] text-white/30 max-w-[140px] truncate font-medium">{trip.route}</td>
+                        <td className="px-8 py-5 text-[11px] text-muted-foreground max-w-[140px] truncate font-medium">{trip.route}</td>
                         <td className="px-8 py-5 text-xs font-black tabular-nums">PKR {trip.claimed.toLocaleString()}</td>
                         <td className="px-8 py-5 text-xs font-black tabular-nums">PKR {trip.verified.toLocaleString()}</td>
-                        <td className={`px-8 py-5 text-xs font-black tabular-nums ${isFlagged ? "text-[#fe8503]" : "text-emerald-400"}`}>
+                        <td className={`px-8 py-5 text-xs font-black tabular-nums ${isFlagged ? "text-brand-ink" : "text-success-ink"}`}>
                           {isFlagged ? `-PKR ${trip.diff.toLocaleString()}` : "—"}
                         </td>
                         <td className="px-8 py-5 text-right">
-                          <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full border text-[9px] font-black uppercase tracking-widest ${isFlagged
-                            ? "border-[#fe8503]/30 bg-[#fe8503]/5 text-[#fe8503]"
-                            : "border-emerald-500/30 bg-emerald-500/5 text-emerald-400"}`}>
+                          <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full border text-[11px] font-medium ${isFlagged
+                            ? "border-brand/30 bg-brand/5 text-brand-ink"
+                            : "border-success/30 bg-success/5 text-success-ink"}`}>
                             {isFlagged ? <XCircle size={9} /> : <CheckCircle2 size={9} />}
                             {trip.status}
                           </span>
@@ -188,9 +188,9 @@ export default function BillingTransparencyDemo() {
               </table>
             </div>
 
-            <div className="px-8 py-5 border-t border-white/5 flex items-center justify-between">
-              <p className="text-[10px] text-white/20 font-bold uppercase tracking-widest">6 trips found • 3 flagged by AI</p>
-              <button className="text-[10px] text-[#fe8503] font-black uppercase tracking-widest hover:underline decoration-2 underline-offset-4 transition-all">View all transactions →</button>
+            <div className="px-8 py-5 border-t border-border flex items-center justify-between">
+              <p className="text-[11px] text-muted-foreground font-medium">6 trips found • 3 flagged by AI</p>
+              <button className="text-[11px] text-brand-ink font-medium hover:underline decoration-2 underline-offset-4 transition-all">View all transactions →</button>
             </div>
           </div>
 
@@ -203,28 +203,27 @@ export default function BillingTransparencyDemo() {
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 20 }}
-                  className="bg-[#0b0e1a] border border-[#fe8503]/25 rounded-[2rem] p-8 relative overflow-hidden shadow-2xl"
+                  className="bg-card border border-brand/25 rounded-[14px] p-8 relative overflow-hidden shadow-[var(--shadow-card)]"
                 >
                   {/* Background glow */}
-                  <div className="absolute top-0 right-0 w-64 h-64 bg-[#fe8503]/5 blur-[100px] rounded-full" />
 
                   <div className="relative z-10">
                     <div className="flex items-center justify-between mb-8">
                       <div>
-                        <span className="text-[10px] uppercase tracking-widest font-black text-[#fe8503]">Deep Telemetry Audit</span>
+                        <span className="text-[11px] font-medium text-brand-ink">Deep Telemetry Audit</span>
                         <p className="text-2xl font-black mt-1 tracking-tighter">{selected.id}</p>
                       </div>
-                      <Receipt size={32} className="text-white/5" />
+                      <Receipt size={32} className="text-muted-foreground" />
                     </div>
 
                     {/* Route info */}
-                    <div className="bg-white/5 rounded-2xl p-5 mb-8 flex items-center gap-4 border border-white/5">
-                      <div className="h-10 w-10 rounded-xl bg-[#fe8503]/10 flex items-center justify-center text-[#fe8503]">
+                    <div className="bg-subtle rounded-2xl p-5 mb-8 flex items-center gap-4 border border-border">
+                      <div className="h-10 w-10 rounded-xl bg-brand/10 flex items-center justify-center text-brand-ink">
                         <Navigation size={18} />
                       </div>
                       <div>
-                        <p className="text-[10px] text-white/30 uppercase tracking-widest font-black mb-0.5">Route Path</p>
-                        <p className="text-xs font-bold text-white/80">{selected.route}</p>
+                        <p className="text-[11px] text-muted-foreground font-medium mb-0.5">Route Path</p>
+                        <p className="text-xs font-bold text-foreground">{selected.route}</p>
                       </div>
                     </div>
 
@@ -232,54 +231,54 @@ export default function BillingTransparencyDemo() {
                     <div className="space-y-4 mb-8">
                       <CostRow label="Distance Claimed" value={selected.detail!.distance.claimed} />
                       <CostRow label="GPS Verified Path" value={selected.detail!.distance.verified} highlight />
-                      <div className="bg-[#fe8503]/10 border border-[#fe8503]/20 rounded-xl px-4 py-3">
-                        <p className="text-[10px] text-[#fe8503] font-bold uppercase tracking-widest">{selected.detail!.distance.gap}</p>
+                      <div className="bg-brand/10 border border-brand/20 rounded-xl px-4 py-3">
+                        <p className="text-[11px] text-brand-ink font-medium">{selected.detail!.distance.gap}</p>
                       </div>
 
-                      <div className="h-px bg-white/5 my-2" />
+                      <div className="h-px bg-subtle my-2" />
 
                       <CostRow label="Base Rate (Claimed)" value={selected.detail!.baseFare.claimed} />
                       <CostRow label="Base Rate (Verified)" value={selected.detail!.baseFare.verified} highlight />
 
-                      <div className="h-px bg-white/5 my-2" />
+                      <div className="h-px bg-subtle my-2" />
 
                       <CostRow label="Waiting Time (Claimed)" value={selected.detail!.waiting.claimed} />
                       <CostRow label="Waiting (Verified)" value={selected.detail!.waiting.verified} highlight />
                       {selected.detail!.waiting.gap && (
-                        <div className="bg-[#fe8503]/10 border border-[#fe8503]/20 rounded-xl px-4 py-3 mt-2">
-                          <p className="text-[10px] text-[#fe8503] font-bold uppercase tracking-widest">{selected.detail!.waiting.gap}</p>
+                        <div className="bg-brand/10 border border-brand/20 rounded-xl px-4 py-3 mt-2">
+                          <p className="text-[11px] text-brand-ink font-medium">{selected.detail!.waiting.gap}</p>
                         </div>
                       )}
                     </div>
 
                     {/* Totals */}
-                    <div className="bg-white/[0.03] border border-white/5 rounded-2xl p-5 mb-6 space-y-4 shadow-inner">
+                    <div className="bg-card border border-border rounded-2xl p-5 mb-6 space-y-4 shadow-inner">
                       <div className="flex justify-between">
-                        <span className="text-[10px] text-white/40 font-bold uppercase tracking-widest">Amount Claimed</span>
-                        <span className="text-sm font-black text-white/40 line-through tabular-nums">PKR {selected.claimed.toLocaleString()}</span>
+                        <span className="text-[11px] text-muted-foreground font-medium">Amount Claimed</span>
+                        <span className="text-sm font-black text-muted-foreground line-through tabular-nums">PKR {selected.claimed.toLocaleString()}</span>
                       </div>
                       <div className="flex justify-between items-center">
-                        <span className="text-[10px] text-white/40 font-bold uppercase tracking-widest">System Verified</span>
-                        <span className="text-xl font-black text-emerald-400 tabular-nums">PKR {selected.verified.toLocaleString()}</span>
+                        <span className="text-[11px] text-muted-foreground font-medium">System Verified</span>
+                        <span className="text-xl font-black text-success-ink tabular-nums">PKR {selected.verified.toLocaleString()}</span>
                       </div>
                     </div>
 
                     {/* Variance callout */}
-                    <div className="bg-[#fe8503]/10 border border-[#fe8503]/30 rounded-2xl p-6 shadow-lg shadow-[#fe8503]/5">
+                    <div className="bg-brand/10 border border-brand/30 rounded-2xl p-6 shadow-[var(--shadow-card)]">
                       <div className="flex items-center gap-2 mb-3">
-                        <AlertCircle size={16} className="text-[#fe8503]" />
-                        <span className="text-xs font-black text-[#fe8503] uppercase tracking-widest">Audit Variance Caught</span>
+                        <AlertCircle size={16} className="text-brand-ink" />
+                        <span className="text-xs font-medium text-brand-ink">Audit Variance Caught</span>
                       </div>
-                      <p className="text-[10px] text-white/50 leading-relaxed mb-4 font-medium italic">"{selected.detail!.gapReason}"</p>
+                      <p className="text-[10px] text-muted-foreground leading-relaxed mb-4 font-medium italic">"{selected.detail!.gapReason}"</p>
                       <div className="flex items-baseline gap-2">
-                        <p className="text-3xl font-black text-[#fe8503] tracking-tighter">−PKR {selected.diff.toLocaleString()}</p>
-                        <span className="text-[9px] font-black text-white/20 uppercase tracking-widest">Adjusted</span>
+                        <p className="text-3xl font-black text-brand-ink tracking-tighter">−PKR {selected.diff.toLocaleString()}</p>
+                        <span className="text-[11px] font-medium text-muted-foreground">Adjusted</span>
                       </div>
                     </div>
 
                     <button
                       onClick={() => setSelected(null)}
-                      className="mt-8 w-full py-4 rounded-2xl border border-white/10 text-[10px] font-black uppercase tracking-widest hover:bg-white/5 transition-all text-white/20 hover:text-white"
+                      className="mt-8 w-full py-4 rounded-2xl border border-border text-[11px] font-medium hover:bg-subtle transition-all text-muted-foreground hover:text-foreground"
                     >
                       Dismiss Deep Audit
                     </button>
@@ -291,14 +290,14 @@ export default function BillingTransparencyDemo() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="bg-[#0d1120] border border-white/10 rounded-[2rem] p-12 h-full flex flex-col items-center justify-center text-center shadow-[0_2px_16px_rgba(0,0,0,0.4)]"
+                  className="bg-card border border-border rounded-[14px] p-12 h-full flex flex-col items-center justify-center text-center shadow-[var(--shadow-card)]"
                 >
-                  <div className="h-20 w-20 rounded-[2rem] bg-white/5 flex items-center justify-center mb-8 border border-white/5 shadow-xl">
-                    <Receipt size={32} className="text-white/10" />
+                  <div className="h-20 w-20 rounded-[14px] bg-subtle flex items-center justify-center mb-8 border border-border shadow-[var(--shadow-card)]">
+                    <Receipt size={32} className="text-muted-foreground" />
                   </div>
                   <h4 className="font-black text-lg mb-3 tracking-tight">Select a Flagged Trip</h4>
-                  <p className="text-xs text-white/30 max-w-[220px] leading-relaxed font-medium">
-                    Click any transaction marked <span className="text-[#fe8503] font-black">flagged</span> to perform a deep telemetry cross-check.
+                  <p className="text-xs text-muted-foreground max-w-[220px] leading-relaxed font-medium">
+                    Click any transaction marked <span className="text-brand-ink font-black">flagged</span> to perform a deep telemetry cross-check.
                   </p>
                 </motion.div>
               )}
@@ -315,14 +314,14 @@ export default function BillingTransparencyDemo() {
 
 function BillingKpi({ icon: Icon, label, value, unit, color, bg }: any) {
   return (
-    <div className="bg-[#0d1120] border border-white/10 p-6 rounded-[2rem] shadow-[0_2px_16px_rgba(0,0,0,0.4)] hover:shadow-[0_4px_24px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 transition-all duration-200">
-      <div className={`h-10 w-10 rounded-xl ${bg} flex items-center justify-center mb-5 ${color} border border-white/5`}>
+    <div className="bg-card border border-border p-6 rounded-[14px] shadow-[var(--shadow-card)] hover:shadow-[0_4px_12px_rgba(24,24,27,0.08)] hover:-translate-y-0.5 transition-all duration-200">
+      <div className={`h-10 w-10 rounded-xl ${bg} flex items-center justify-center mb-5 ${color} border border-border`}>
         <Icon size={18} />
       </div>
-      <p className="text-[10px] text-white/30 font-black uppercase tracking-widest">{label}</p>
+      <p className="text-[11px] text-muted-foreground font-medium">{label}</p>
       <div className="flex items-baseline gap-1.5 mt-1">
         <p className={`text-3xl font-black tracking-tighter ${color}`}>{value}</p>
-        {unit && <span className="text-[11px] text-white/20 font-bold">{unit}</span>}
+        {unit && <span className="text-[11px] text-muted-foreground font-bold">{unit}</span>}
       </div>
     </div>
   )
@@ -331,8 +330,8 @@ function BillingKpi({ icon: Icon, label, value, unit, color, bg }: any) {
 function CostRow({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
   return (
     <div className="flex items-center justify-between">
-      <span className="text-[10px] text-white/30 font-black uppercase tracking-widest">{label}</span>
-      <span className={`text-xs font-black tabular-nums ${highlight ? "text-emerald-400" : "text-white/70"}`}>{value}</span>
+      <span className="text-[11px] text-muted-foreground font-medium">{label}</span>
+      <span className={`text-xs font-black tabular-nums ${highlight ? "text-success-ink" : "text-fg-secondary"}`}>{value}</span>
     </div>
   )
 }

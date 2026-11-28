@@ -11,7 +11,7 @@ import {
   sanitizePhoneInput,
 } from "@/lib/phone"
 import { motion, AnimatePresence } from "framer-motion"
-import { ArrowRight, CheckCircle2, Download, Loader2, Check } from "lucide-react"
+import { ArrowRight, CheckCircle2, Download, Loader2, Check } from "@/components/icons"
 import { useEmailOtp } from "@/hooks/use-email-otp"
 
 const COUNTRIES = ["Pakistan", "Saudi Arabia"] as const satisfies readonly PhoneCountry[]
@@ -54,15 +54,15 @@ const EMPTY: FormState = {
 }
 
 const inputCls =
-  "rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-primary/50 focus:bg-white/[0.05] transition-all w-full"
+  "rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-brand/50 focus:bg-subtle transition-all w-full"
 
 const selectCls =
-  "rounded-xl border border-white/10 bg-[#0d1018] px-4 py-3 text-sm text-white focus:outline-none focus:border-primary/50 transition-all appearance-none w-full cursor-pointer"
+  "rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground focus:outline-none focus:border-brand/50 transition-all appearance-none w-full cursor-pointer"
 
 function Label({ htmlFor, children, required }: { htmlFor: string; children: React.ReactNode; required?: boolean }) {
   return (
-    <label htmlFor={htmlFor} className="text-[11px] font-bold uppercase tracking-widest text-white/40">
-      {children}{required && <span className="text-primary ms-0.5">*</span>}
+    <label htmlFor={htmlFor} className="text-[11px] font-medium text-muted-foreground">
+      {children}{required && <span className="text-brand-ink ms-0.5">*</span>}
     </label>
   )
 }
@@ -74,11 +74,11 @@ function Field({ children }: { children: React.ReactNode }) {
 function SectionHeading({ number, title }: { number: string; title: string }) {
   return (
     <div className="flex items-center gap-3 mb-1">
-      <div className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 border border-primary/30">
-        <span className="text-[10px] font-black text-primary">{number}</span>
+      <div className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-brand/10 border border-brand/30">
+        <span className="text-[10px] font-black text-brand-ink">{number}</span>
       </div>
-      <span className="text-[11px] font-black uppercase tracking-[0.18em] text-primary/70">{title}</span>
-      <div className="flex-1 h-px bg-white/[0.05]" />
+      <span className="text-[11px] font-medium text-brand-ink">{title}</span>
+      <div className="flex-1 h-px bg-subtle" />
     </div>
   )
 }
@@ -164,7 +164,7 @@ export function BriefingFormSection() {
   return (
     <section
       id="briefing"
-      className="py-24 sm:py-32 bg-[#080b14] border-t border-white/[0.04] overflow-hidden"
+      className="py-24 sm:py-32 bg-background border-t border-border overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
@@ -174,25 +174,22 @@ export function BriefingFormSection() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7, ease: "easeOut" }}
           >
-            <span className="text-xs text-primary/60 tracking-widest uppercase font-medium">
-              {t("badge")}
-            </span>
-            <h2 className="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl leading-tight">
+            <h2 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl leading-tight">
               {t("title")}
             </h2>
-            <p className="mt-6 text-base text-white/40 leading-relaxed max-w-md">
+            <p className="mt-6 text-base text-muted-foreground leading-relaxed max-w-md">
               {t("description")}
             </p>
 
             <div className="mt-10 flex flex-col gap-6">
               {BENEFIT_KEYS.map((key) => (
                 <div key={key} className="flex items-start gap-4">
-                  <div className="mt-1 h-5 w-5 flex-shrink-0 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center">
+                  <div className="mt-1 h-5 w-5 flex-shrink-0 rounded-full bg-brand/10 border border-brand/30 flex items-center justify-center">
                     <div className="h-1.5 w-1.5 rounded-full bg-primary" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-white/90">{t(`benefits.${key}.title`)}</h4>
-                    <p className="text-xs text-white/40 mt-1 leading-relaxed">{t(`benefits.${key}.desc`)}</p>
+                    <h4 className="text-sm font-bold text-foreground">{t(`benefits.${key}.title`)}</h4>
+                    <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{t(`benefits.${key}.desc`)}</p>
                   </div>
                 </div>
               ))}
@@ -214,7 +211,7 @@ export function BriefingFormSection() {
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.3 }}
                   onSubmit={handleSubmit}
-                  className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-8 flex flex-col gap-7"
+                  className="rounded-2xl border border-border bg-card p-8 flex flex-col gap-7"
                 >
                   <div className="flex flex-col gap-5">
                     <SectionHeading number="1" title={t("sections.person")} />
@@ -235,7 +232,7 @@ export function BriefingFormSection() {
                         <div className="flex items-center justify-between">
                           <Label htmlFor="email" required>{t("fields.email")}</Label>
                           {emailVerified && (
-                            <span className="flex items-center gap-1 text-[10px] font-bold text-green-400 uppercase tracking-widest">
+                            <span className="flex items-center gap-1 text-[11px] font-medium text-success-ink">
                               <Check className="h-3 w-3" />
                               {tOtp("verified")}
                             </span>
@@ -258,7 +255,7 @@ export function BriefingFormSection() {
                               type="button"
                               onClick={sendOtp}
                               disabled={otpLoading || otpCountdown > 0 || !form.email}
-                              className="whitespace-nowrap flex-shrink-0 px-4 py-3 rounded-xl bg-primary/10 border border-primary/20 text-primary text-sm font-bold hover:bg-primary/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                              className="whitespace-nowrap flex-shrink-0 px-4 py-3 rounded-xl bg-brand/10 border border-brand/20 text-brand-ink text-sm font-bold hover:bg-brand/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
                             >
                               {otpLoading ? (
                                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -273,10 +270,10 @@ export function BriefingFormSection() {
                           )}
                         </div>
                         {otpError ? (
-                          <span className="text-xs text-red-400 mt-1">{otpError}</span>
+                          <span className="text-xs text-danger-ink mt-1">{otpError}</span>
                         ) : (
                           !emailVerified && otpSent && (
-                            <span className="text-xs text-primary/80 mt-1">{tOtp("sent")}</span>
+                            <span className="text-xs text-brand-ink mt-1">{tOtp("sent")}</span>
                           )
                         )}
                         {!emailVerified && otpSent && (
@@ -298,7 +295,7 @@ export function BriefingFormSection() {
                               type="button"
                               onClick={verifyOtp}
                               disabled={otpLoading || otpValue.length !== 6}
-                              className="px-6 py-3 rounded-xl bg-primary text-white text-sm font-bold hover:bg-primary/90 disabled:opacity-50 transition-all"
+                              className="px-6 py-3 rounded-xl bg-primary text-foreground text-sm font-bold hover:bg-brand/90 disabled:opacity-50 transition-all"
                             >
                               {otpLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : tOtp("confirm")}
                             </button>
@@ -326,7 +323,7 @@ export function BriefingFormSection() {
                         <select id="country" value={form.country} onChange={(e) => setCountry(e.target.value)}
                           required className={selectCls}>
                           {COUNTRIES.map((country) => (
-                            <option key={country} value={country} className="bg-[#0d1018]">
+                            <option key={country} value={country} className="bg-card">
                               {t(`countries.${country}`)}
                             </option>
                           ))}
@@ -338,9 +335,9 @@ export function BriefingFormSection() {
                         <Label htmlFor="city" required>{t("fields.city")}</Label>
                         <select id="city" value={form.city} onChange={(e) => set("city", e.target.value)}
                           required className={selectCls}>
-                          <option value="" disabled className="bg-[#0d1018]">{t("placeholders.selectCity")}</option>
+                          <option value="" disabled className="bg-card">{t("placeholders.selectCity")}</option>
                           {cities.map((c) => (
-                            <option key={c} value={c} className="bg-[#0d1018]">{t(`cities.${c}`)}</option>
+                            <option key={c} value={c} className="bg-card">{t(`cities.${c}`)}</option>
                           ))}
                         </select>
                       </Field>
@@ -348,9 +345,9 @@ export function BriefingFormSection() {
                         <Label htmlFor="fleetSize" required>{t("fields.fleetSize")}</Label>
                         <select id="fleetSize" value={form.fleetSize} onChange={(e) => set("fleetSize", e.target.value)}
                           required className={selectCls}>
-                          <option value="" disabled className="bg-[#0d1018]">{t("placeholders.selectRange")}</option>
+                          <option value="" disabled className="bg-card">{t("placeholders.selectRange")}</option>
                           {FLEET_SIZES.map((s) => (
-                            <option key={s} value={s} className="bg-[#0d1018]">{t(`fleetSizes.${s}`)}</option>
+                            <option key={s} value={s} className="bg-card">{t(`fleetSizes.${s}`)}</option>
                           ))}
                         </select>
                       </Field>
@@ -382,9 +379,9 @@ export function BriefingFormSection() {
                       <Label htmlFor="primaryGoal" required>{t("fields.primaryGoal")}</Label>
                       <select id="primaryGoal" value={form.primaryGoal} onChange={(e) => set("primaryGoal", e.target.value)}
                         required className={selectCls}>
-                        <option value="" disabled className="bg-[#0d1018]">{t("placeholders.selectGoal")}</option>
+                        <option value="" disabled className="bg-card">{t("placeholders.selectGoal")}</option>
                         {PRIMARY_GOALS.map((g) => (
-                          <option key={g} value={g} className="bg-[#0d1018]">{t(`goals.${g}`)}</option>
+                          <option key={g} value={g} className="bg-card">{t(`goals.${g}`)}</option>
                         ))}
                       </select>
                     </Field>
@@ -412,7 +409,7 @@ export function BriefingFormSection() {
                   <button
                     type="submit"
                     disabled={submitting || !emailVerified}
-                    className="w-full flex items-center justify-center gap-2.5 rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-white tracking-wide shadow-lg shadow-primary/20 hover:bg-primary/90 disabled:opacity-60 transition-all"
+                    className="w-full flex items-center justify-center gap-2.5 rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-foreground tracking-wide shadow-[var(--shadow-card)] hover:bg-brand/90 disabled:opacity-60 transition-all"
                   >
                     {submitting ? (
                       <>
@@ -427,10 +424,10 @@ export function BriefingFormSection() {
                     )}
                   </button>
 
-                  <p className="text-center text-[11px] text-white/20 leading-relaxed">
+                  <p className="text-center text-[11px] text-muted-foreground leading-relaxed">
                     {t.rich("privacyNote", {
                       privacyLink: (chunks) => (
-                        <a href={`${basePath}/privacy`} className="text-primary/60 hover:text-primary underline underline-offset-2 transition-colors">
+                        <a href={`${basePath}/privacy`} className="text-brand-ink hover:text-brand-ink underline underline-offset-2 transition-colors">
                           {chunks}
                         </a>
                       ),
@@ -443,41 +440,41 @@ export function BriefingFormSection() {
                   initial={{ opacity: 0, scale: 0.97 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.5, ease: "easeOut" }}
-                  className="rounded-2xl border border-primary/20 bg-primary/[0.04] p-6 sm:p-10 flex flex-col items-start gap-6"
+                  className="rounded-2xl border border-brand/20 bg-brand/[0.04] p-6 sm:p-10 flex flex-col items-start gap-6"
                 >
-                  <div className="h-14 w-14 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center">
-                    <CheckCircle2 className="h-7 w-7 text-primary" />
+                  <div className="h-14 w-14 rounded-2xl bg-brand/10 border border-brand/20 flex items-center justify-center">
+                    <CheckCircle2 className="h-7 w-7 text-brand-ink" />
                   </div>
 
                   <div>
-                    <h3 className="text-2xl font-bold text-white tracking-tight">
+                    <h3 className="text-2xl font-bold text-foreground tracking-tight">
                       {t("success.title")}
                     </h3>
-                    <p className="mt-4 text-base text-white/50 leading-relaxed">
+                    <p className="mt-4 text-base text-muted-foreground leading-relaxed">
                       {t.rich("success.message", {
-                        hours: (chunks) => <span className="text-white font-semibold">{chunks}</span>,
+                        hours: (chunks) => <span className="text-foreground font-semibold">{chunks}</span>,
                       })}
                     </p>
                   </div>
 
-                  <div className="w-full h-px bg-white/[0.06]" />
+                  <div className="w-full h-px bg-subtle" />
 
                   <div className="flex flex-col gap-2">
-                    <p className="text-xs text-white/30 uppercase tracking-widest font-bold">
+                    <p className="text-xs text-muted-foreground font-medium">
                       {t("success.meanwhile")}
                     </p>
                     <a
                       href="#"
-                      className="group inline-flex items-center gap-2.5 text-sm font-semibold text-primary hover:text-primary/80 transition-colors"
+                      className="group inline-flex items-center gap-2.5 text-sm font-semibold text-brand-ink hover:text-brand-ink transition-colors"
                       aria-label={t("success.downloadProfile")}
                     >
-                      <div className="h-9 w-9 flex items-center justify-center rounded-xl bg-primary/10 border border-primary/20 group-hover:bg-primary/20 transition-colors">
+                      <div className="h-9 w-9 flex items-center justify-center rounded-xl bg-brand/10 border border-brand/20 group-hover:bg-brand/20 transition-colors">
                         <Download className="h-4 w-4" />
                       </div>
                       {t("success.downloadProfile")}
-                      <span className="text-[10px] text-white/20 font-normal ms-1">{t("success.pdf")}</span>
+                      <span className="text-[10px] text-muted-foreground font-normal ms-1">{t("success.pdf")}</span>
                     </a>
-                    <p className="text-xs text-white/20 leading-relaxed ps-11">
+                    <p className="text-xs text-muted-foreground leading-relaxed ps-11">
                       {t("success.downloadDesc")}
                     </p>
                   </div>
