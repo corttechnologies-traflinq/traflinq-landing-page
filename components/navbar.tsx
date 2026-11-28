@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl"
 import { useLocale } from "@/lib/locale-context"
 import { usePathname } from "next/navigation"
 import { BrandLogo } from "@/components/brand-logo"
+import { HomeLink } from "@/components/home-link"
 import { ThemeToggle } from "@/components/theme-toggle"
 
 export function Navbar() {
@@ -46,9 +47,9 @@ export function Navbar() {
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-8">
         <div className="flex lg:flex-1">
-          <Link href={`${basePath}/#home`} aria-label={tCommon("misc.brandAlt")} className="focus-ring -m-1.5 flex items-center rounded-md p-1.5">
+          <HomeLink aria-label={tCommon("misc.brandAlt")} onClick={() => setMobileMenuOpen(false)} className="focus-ring -m-1.5 flex items-center rounded-md p-1.5">
             <BrandLogo alt={tCommon("misc.brandAlt")} className="h-10 sm:h-12" priority />
-          </Link>
+          </HomeLink>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">

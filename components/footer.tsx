@@ -5,6 +5,7 @@ import { Linkedin, Facebook } from "@/components/icons"
 import { useTranslations } from "next-intl"
 import { usePathname } from "next/navigation"
 import { BrandLogo } from "@/components/brand-logo"
+import { HomeLink } from "@/components/home-link"
 
 export function Footer() {
   const t = useTranslations("landing.footer")
@@ -49,9 +50,9 @@ export function Footer() {
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-12">
 
           <div className="lg:max-w-[280px] shrink-0">
-            <Link href={`${basePath}/#home`} aria-label={tCommon("misc.brandAlt")} className="inline-block -ms-4">
+            <HomeLink aria-label={tCommon("misc.brandAlt")} className="focus-ring inline-block -ms-4 rounded-md">
               <BrandLogo alt={tCommon("misc.brandAlt")} className="h-16" />
-            </Link>
+            </HomeLink>
             <p className="mt-3 text-sm leading-relaxed text-fg-secondary">
               {t("tagline")}
             </p>
