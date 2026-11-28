@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { EASE, reveal } from "@/lib/motion"
 import { useTranslations } from "next-intl"
 import { ArrowRight, Briefcase, Layers, Mail, Server, Smartphone } from "@/components/icons"
 import { Button } from "@/components/ui/button"
@@ -42,9 +43,9 @@ export default function CareersPage() {
 
         <div className="relative z-10 mx-auto max-w-5xl">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0.4, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
+            transition={{ duration: 0.6, ease: EASE }}
             className="max-w-3xl"
           >
             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
@@ -65,10 +66,6 @@ export default function CareersPage() {
               return (
                 <motion.article
                   key={key}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
                   className="flex flex-col gap-6 rounded-2xl border border-border bg-card p-6 transition-colors hover:border-brand/30 hover:bg-subtle sm:p-8"
                 >
                   <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
@@ -142,11 +139,7 @@ export default function CareersPage() {
             })}
           </div>
 
-          <motion.section
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+          <motion.section {...reveal}
             className="mt-16 rounded-2xl border border-brand/20 bg-brand/[0.04] p-8 sm:p-10"
           >
             <div className="flex items-center gap-3">

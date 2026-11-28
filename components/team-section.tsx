@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { reveal } from "@/lib/motion"
 import { Linkedin } from "@/components/icons"
 import Image from "next/image"
 import Link from "next/link"
@@ -33,11 +34,7 @@ export function TeamSection() {
     <section id="team" className="scroll-mt-20 overflow-hidden border-t border-border bg-surface-raised py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
+        <motion.div {...reveal}
           className="mb-16 text-center max-w-3xl mx-auto"
         >
           <h2 className="text-balance text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] text-foreground sm:text-5xl">
@@ -50,10 +47,6 @@ export function TeamSection() {
           {leadership.map((member, i) => (
             <motion.div
               key={member.name}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: i * 0.2, ease: [0.21, 0.45, 0.32, 0.9] }}
               className="group relative"
             >
               <div className="dark relative aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-card)]">
@@ -64,11 +57,11 @@ export function TeamSection() {
                     src={member.image}
                     alt={member.name}
                     fill
-                    className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, 50vw"
                   />
                 ) : (
-                  <div className="absolute inset-0 flex items-center justify-center text-8xl font-bold text-muted-foreground select-none transition-transform duration-700 group-hover:scale-110">
+                  <div className="absolute inset-0 flex items-center justify-center text-8xl font-bold text-muted-foreground select-none transition-transform duration-500 group-hover:scale-110">
                     {member.initial}
                   </div>
                 )}
@@ -92,7 +85,7 @@ export function TeamSection() {
                 <p className="mb-3 text-xs font-semibold text-brand-ink">
                   {member.role}
                 </p>
-                <p className="text-[15px] leading-7 text-fg-secondary">
+                <p className="text-sm leading-7 text-fg-secondary">
                   {member.bio}
                 </p>
 

@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { explain, reveal } from "@/lib/motion"
 import { Database, DollarSign, TrendingUp } from "@/components/icons"
 import { useTranslations } from "next-intl"
 
@@ -30,11 +31,7 @@ export function ProblemSection() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
+          <motion.div {...reveal}
           >
             <h2 className="mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl leading-tight">
               {t("title")}
@@ -47,10 +44,6 @@ export function ProblemSection() {
               {pillars.map((item, i) => (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.1 + i * 0.12 }}
                   className="flex items-start gap-4"
                 >
                   <div className="mt-0.5 h-11 w-11 shrink-0 rounded-xl flex items-center justify-center bg-brand/10 border border-brand/20">
@@ -65,11 +58,7 @@ export function ProblemSection() {
             </div>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7, ease: "easeOut", delay: 0.15 }}
+          <motion.div {...reveal}
             className="relative"
           >
             <div className="absolute -inset-8 bg-brand/3 rounded-2xl blur-3xl" />
@@ -102,8 +91,8 @@ export function ProblemSection() {
                     strokeWidth="1"
                     initial={{ opacity: 0, scale: 0 }}
                     whileInView={{ opacity: 1, scale: 1 }}
+                    transition={explain(i * 0.04)}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: 0.3 + i * 0.08 }}
                   />
                 ))}
 
@@ -121,8 +110,8 @@ export function ProblemSection() {
                     strokeDasharray="4 3"
                     initial={{ pathLength: 0 }}
                     whileInView={{ pathLength: 1 }}
+                    transition={explain(i * 0.04)}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.8, delay: 0.5 + i * 0.06 }}
                   />
                 ))}
 
@@ -137,8 +126,8 @@ export function ProblemSection() {
                   filter="url(#lineGlow)"
                   initial={{ pathLength: 0, opacity: 0 }}
                   whileInView={{ pathLength: 1, opacity: 1 }}
+                  transition={explain()}
                   viewport={{ once: true }}
-                  transition={{ duration: 1.4, delay: 0.9, ease: "easeOut" }}
                 />
 
                 {[
@@ -155,8 +144,8 @@ export function ProblemSection() {
                     strokeWidth="1"
                     initial={{ pathLength: 0 }}
                     whileInView={{ pathLength: 1 }}
+                    transition={explain(i * 0.04)}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.7, delay: 0.6 + i * 0.1 }}
                   />
                 ))}
 
@@ -168,8 +157,8 @@ export function ProblemSection() {
                     filter="url(#nodeGlow)"
                     initial={{ opacity: 0, scale: 0 }}
                     whileInView={{ opacity: 1, scale: 1 }}
+                    transition={explain(i * 0.04)}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: 1.1 + i * 0.1 }}
                   />
                 ))}
 

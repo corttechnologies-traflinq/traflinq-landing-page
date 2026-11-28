@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react"
 import { motion } from "framer-motion"
+import { EASE, reveal } from "@/lib/motion"
 import { Slider } from "@/components/ui/slider"
 import { TrendingDown, TrendingUp, AlertTriangle, CheckCircle2 } from "@/components/icons"
 
@@ -58,11 +59,7 @@ export function LeakageCalculator() {
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
 
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
+        <motion.div {...reveal}
           className="text-center mb-16"
         >
           <h2 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl leading-tight">
@@ -76,11 +73,7 @@ export function LeakageCalculator() {
         <div className="grid lg:grid-cols-2 gap-10 items-start">
 
           {/* ── Left: Inputs ── */}
-          <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
+          <motion.div {...reveal}
             className="rounded-2xl border border-border bg-card p-8"
           >
             <p className="text-xs text-muted-foreground font-medium mb-8">
@@ -158,7 +151,7 @@ export function LeakageCalculator() {
                       className="h-full rounded-full bg-brand/60"
                       initial={{ width: 0 }}
                       animate={{ width: `${item.pct * 100}%` }}
-                      transition={{ duration: 0.5, ease: "easeOut" }}
+                      transition={{ duration: 0.5, ease: EASE }}
                     />
                   </div>
                 </div>
@@ -167,11 +160,7 @@ export function LeakageCalculator() {
           </motion.div>
 
           {/* ── Right: Output ── */}
-          <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, ease: "easeOut", delay: 0.1 }}
+          <motion.div {...reveal}
             className="space-y-5"
           >
             {/* Projected Monthly Leakage */}

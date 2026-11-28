@@ -2,6 +2,7 @@
 
 import { BarChart3, GitBranch } from "@/components/icons"
 import { motion } from "framer-motion"
+import { explain, reveal } from "@/lib/motion"
 
 const bullets = [
   {
@@ -23,11 +24,7 @@ export function GhostSeatSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
 
           {/* Left: Visual — abstract architectural/motion representation */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
+          <motion.div {...reveal}
             className="relative order-2 lg:order-1"
           >
             <div className="absolute -inset-6 bg-info/4 rounded-2xl blur-3xl" />
@@ -81,8 +78,8 @@ export function GhostSeatSection() {
                       fill="url(#barFillDim)"
                       initial={{ scaleY: 0, originY: 1 }}
                       whileInView={{ scaleY: 1 }}
+                      transition={explain(i * 0.04)}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.6, delay: 0.2 + i * 0.1, ease: "easeOut" }}
                       style={{ transformOrigin: `${bar.x + 14}px 310px` }}
                     />
                     <text x={bar.x + 14} y="328" textAnchor="middle"
@@ -107,8 +104,8 @@ export function GhostSeatSection() {
                       filter="url(#yieldGlowSm)"
                       initial={{ scaleY: 0 }}
                       whileInView={{ scaleY: 1 }}
+                      transition={explain(i * 0.04)}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.7, delay: 0.5 + i * 0.12, ease: "easeOut" }}
                       style={{ transformOrigin: `${bar.x + 14}px 310px` }}
                     />
                     <text x={bar.x + 14} y="328" textAnchor="middle"
@@ -127,10 +124,6 @@ export function GhostSeatSection() {
                     x={bar.x + 14} y={310 - bar.h - 8}
                     textAnchor="middle"
                     fill="#e8692e" fontSize="11" fontWeight="bold" fontFamily="monospace"
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.9 + i * 0.12 }}
                   >{bar.pct}</motion.text>
                 ))}
 
@@ -140,8 +133,8 @@ export function GhostSeatSection() {
                   stroke="rgba(255,255,255,0.08)" strokeWidth="1" strokeDasharray="5 3"
                   initial={{ pathLength: 0 }}
                   whileInView={{ pathLength: 1 }}
+                  transition={explain()}
                   viewport={{ once: true }}
-                  transition={{ delay: 0.8 }}
                 />
                 <text x="200" y="155" textAnchor="middle" fill="rgba(255,255,255,0.15)" fontSize="9" fontFamily="monospace">Avg. 44% occupancy</text>
 
@@ -156,11 +149,7 @@ export function GhostSeatSection() {
           </motion.div>
 
           {/* Right: Copy */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7, ease: "easeOut", delay: 0.15 }}
+          <motion.div {...reveal}
             className="order-1 lg:order-2"
           >
             <h2 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl leading-tight">
@@ -174,10 +163,6 @@ export function GhostSeatSection() {
               {bullets.map((item, i) => (
                 <motion.div
                   key={item.title}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.1 + i * 0.15 }}
                   className="flex gap-4"
                 >
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 border border-brand/20">

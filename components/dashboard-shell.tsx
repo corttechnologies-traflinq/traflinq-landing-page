@@ -192,7 +192,7 @@ export function DashboardShell({
       >
         <button
           onClick={() => setCollapsed(!collapsed)}
-          className="absolute -right-3 top-10 z-50 flex h-6 w-6 items-center justify-center rounded-full bg-card border border-border text-muted-foreground shadow-[var(--shadow-card)] hover:text-foreground hover:scale-110 transition-all focus:outline-none"
+          className="absolute -right-3 top-10 z-50 flex h-6 w-6 items-center justify-center rounded-full bg-card border border-border text-muted-foreground shadow-[var(--shadow-card)] hover:text-foreground transition-all focus:outline-none"
         >
           {collapsed ? <ChevronRight size={12} /> : <ChevronLeft size={12} />}
         </button>

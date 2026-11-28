@@ -3,6 +3,7 @@
 import { startTransition, useEffect, useState } from "react"
 import Link from "next/link"
 import { motion } from "framer-motion"
+import { reveal } from "@/lib/motion"
 import { useTranslations } from "next-intl"
 import { usePathname } from "next/navigation"
 import { ArrowRight, Bus, ClipboardCheck, MapPin, Plane, Sparkles, Wallet } from "@/components/icons"
@@ -52,11 +53,7 @@ export function SelfAuditSection() {
         <div className="pointer-events-none absolute inset-0">
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
+        <motion.div {...reveal}
           className="relative mb-12 text-center"
         >
           <h2 className="text-balance text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] text-foreground sm:text-5xl">
@@ -90,11 +87,7 @@ export function SelfAuditSection() {
         </motion.div>
 
         <div className="relative grid items-stretch gap-5 lg:grid-cols-2">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
+          <motion.div {...reveal}
             className="panel flex h-full flex-col rounded-2xl p-5 sm:p-7"
           >
             <AuditFormCard
@@ -107,11 +100,7 @@ export function SelfAuditSection() {
             />
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, ease: "easeOut", delay: 0.05 }}
+          <motion.div {...reveal}
             className="flex h-full flex-col gap-3"
           >
             <div className="panel flex-1 rounded-2xl p-5 sm:p-6">

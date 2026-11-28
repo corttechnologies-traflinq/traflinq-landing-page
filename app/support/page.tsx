@@ -109,7 +109,7 @@ export default function SupportPage() {
                   </Button>
                 </form>
               ) : (
-                <div className="text-center py-12 space-y-4 animate-in fade-in zoom-in duration-500">
+                <div className="text-center py-12 space-y-4 animate-in fade-in zoom-in duration-300">
                   <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand/20 text-brand-ink mb-4">
                     <CheckCircle2 size={32} />
                   </div>

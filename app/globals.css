@@ -322,6 +322,11 @@ a,
   html {
     scroll-behavior: auto;
   }
+  /* Section reveals (lib/motion.ts) start at full strength, no offset. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
   *,
   *::before,
   *::after {

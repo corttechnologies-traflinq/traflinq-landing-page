@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react"
 import { useTranslations } from "next-intl"
 import { motion, AnimatePresence } from "framer-motion"
+import { reveal } from "@/lib/motion"
 import { Button } from "@/components/ui/button"
 import { getPhoneMaxLength, getPhonePlaceholder, getPhoneValidationError, sanitizePhoneInput, type PhoneCountry } from "@/lib/phone"
 import { useEmailOtp } from "@/hooks/use-email-otp"
@@ -512,11 +513,7 @@ export function ExploreGate() {
         </div>
 
         {/* Bottom: Why Global Fleets Switch */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
+        <motion.div {...reveal}
           className="mt-20 sm:mt-28"
         >
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground text-center">

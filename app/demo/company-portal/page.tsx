@@ -2,6 +2,7 @@
 
 import { DashboardShell } from "@/components/dashboard-shell"
 import { motion } from "framer-motion"
+import { EASE } from "@/lib/motion"
 import {
   Bus, Car, Users, TrendingUp, Clock, Star,
   Activity, Shield, Zap, CheckCircle2,
@@ -104,7 +105,7 @@ export default function CompanyPortalDemo() {
                   { label: "Rent-a-Car", color: "bg-info" },
                   { label: "Pool Cars", color: "bg-success" },
                 ].map((l) => (
-                  <div key={l.label} className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
+                  <div key={l.label} className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
                     <div className={`h-2 w-2 rounded-full ${l.color}`} />
                     {l.label}
                   </div>
@@ -128,7 +129,7 @@ export default function CompanyPortalDemo() {
                         style={{ height: `${h}%` }}
                         initial={{ scaleY: 0, originY: 1 }}
                         animate={{ scaleY: 1 }}
-                        transition={{ delay: i * 0.06 + j * 0.02, duration: 0.7, ease: "easeOut" }}
+                        transition={{ delay: i * 0.06 + j * 0.02, duration: 0.7, ease: EASE }}
                       />
                     )
                   })}
@@ -137,7 +138,7 @@ export default function CompanyPortalDemo() {
             </div>
             <div className="flex justify-between mt-3">
               {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
-                <span key={d} className="flex-1 text-center text-[10px] text-muted-foreground font-medium">{d}</span>
+                <span key={d} className="flex-1 text-center text-[11px] text-muted-foreground font-medium">{d}</span>
               ))}
             </div>
           </div>
@@ -212,7 +213,7 @@ function VendorCard({ vendor: v, delay }: { vendor: any; delay: number }) {
               <p className="text-[11px] text-muted-foreground mt-0.5">{v.subtitle}</p>
             </div>
           </div>
-          <div className="flex items-center gap-1 text-[10px] font-bold text-success-ink bg-success/10 px-2 py-1 rounded-full">
+          <div className="flex items-center gap-1 text-[11px] font-bold text-success-ink bg-success/10 px-2 py-1 rounded-full">
             <div className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
             Live
           </div>
@@ -223,7 +224,7 @@ function VendorCard({ vendor: v, delay }: { vendor: any; delay: number }) {
           <p className="text-4xl font-black tabular-nums tracking-tighter">{v.fleet.toLocaleString()}</p>
           <div className="flex items-center gap-2 mt-1">
             <p className="text-[11px] text-muted-foreground font-medium">Total Fleet</p>
-            <span className="text-[10px] font-bold text-success-ink">{v.change}</span>
+            <span className="text-[11px] font-bold text-success-ink">{v.change}</span>
           </div>
         </div>
 
@@ -257,7 +258,7 @@ function VendorCard({ vendor: v, delay }: { vendor: any; delay: number }) {
 
         {/* Utilization bar */}
         <div className="space-y-1.5">
-          <div className="flex justify-between text-[10px] text-muted-foreground">
+          <div className="flex justify-between text-[11px] text-muted-foreground">
             <span>Fleet Active</span>
             <span className="font-bold text-fg-secondary">{v.active.toLocaleString()} / {v.fleet.toLocaleString()}</span>
           </div>
@@ -267,7 +268,7 @@ function VendorCard({ vendor: v, delay }: { vendor: any; delay: number }) {
               style={{ background: v.color }}
               initial={{ width: "0%" }}
               animate={{ width: `${v.utilization}%` }}
-              transition={{ delay: delay + 0.3, duration: 1.2, ease: "easeOut" }}
+              transition={{ delay: delay + 0.3, duration: 1.2, ease: EASE }}
             />
           </div>
         </div>
@@ -300,9 +301,9 @@ function AlertPill({ type, title, desc, time }: { type: "warning" | "error" | "s
       <Icon size={14} className={`${color} mt-0.5 shrink-0`} />
       <div className="flex-1 min-w-0">
         <p className="text-xs font-bold text-foreground leading-tight">{title}</p>
-        <p className="text-[10px] text-muted-foreground mt-0.5 leading-snug">{desc}</p>
+        <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">{desc}</p>
       </div>
-      <span className="text-[10px] text-muted-foreground shrink-0 mt-0.5">{time}</span>
+      <span className="text-[11px] text-muted-foreground shrink-0 mt-0.5">{time}</span>
     </div>
   )
 }

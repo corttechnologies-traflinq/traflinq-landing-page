@@ -25,10 +25,6 @@ export function ClienteleSection() {
           {CLIENTS.map((client, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
               className="h-8 flex items-center"
             >
               {/* This is a placeholder structure for future logos */}

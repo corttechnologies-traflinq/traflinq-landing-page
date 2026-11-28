@@ -2,6 +2,7 @@
 
 import { Bell, ShieldCheck } from "@/components/icons"
 import { motion } from "framer-motion"
+import { explain, reveal } from "@/lib/motion"
 
 const bullets = [
   {
@@ -23,11 +24,7 @@ export function MobileIntegrationSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
 
           {/* Left: Copy */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
+          <motion.div {...reveal}
           >
             <h2 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl leading-tight">
               The Premium Commuter Perk.
@@ -40,10 +37,6 @@ export function MobileIntegrationSection() {
               {bullets.map((item, i) => (
                 <motion.div
                   key={item.title}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.1 + i * 0.15 }}
                   className="flex gap-4"
                 >
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 border border-brand/20">
@@ -59,11 +52,7 @@ export function MobileIntegrationSection() {
           </motion.div>
 
           {/* Right: Phone mockup with app UI */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7, ease: "easeOut", delay: 0.15 }}
+          <motion.div {...reveal}
             className="relative flex justify-center"
           >
 
@@ -74,7 +63,7 @@ export function MobileIntegrationSection() {
 
                   {/* Status bar */}
                   <div className="flex items-center justify-between px-5 pt-3 pb-2">
-                    <span className="text-[10px] text-muted-foreground font-mono">9:41</span>
+                    <span className="text-[11px] text-muted-foreground font-mono">9:41</span>
                     <div className="flex items-center gap-1.5">
                       <div className="flex gap-0.5">
                         {[4, 3, 2, 1].map(h => <div key={h} className="w-0.5 rounded-full bg-line-strong" style={{ height: `${h * 2.5}px` }} />)}
@@ -91,7 +80,7 @@ export function MobileIntegrationSection() {
                     <p className="text-lg font-bold text-foreground">Sara Ahmed</p>
                     <div className="mt-2 flex items-center gap-2">
                       <div className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
-                      <span className="text-[10px] text-muted-foreground">Your shuttle departs in 12 min</span>
+                      <span className="text-[11px] text-muted-foreground">Your shuttle departs in 12 min</span>
                     </div>
                   </div>
 
@@ -108,7 +97,7 @@ export function MobileIntegrationSection() {
                           transition={{ duration: 2, repeat: Infinity }}
                           className="rounded-full bg-success/15 border border-success/25 px-2 py-0.5"
                         >
-                          <span className="text-[9px] text-success-ink font-medium">CONFIRMED</span>
+                          <span className="text-[11px] text-success-ink font-medium">CONFIRMED</span>
                         </motion.div>
                       </div>
 
@@ -131,23 +120,23 @@ export function MobileIntegrationSection() {
                         </div>
                         <div className="text-right">
                           <p className="text-base font-bold text-brand-ink">12</p>
-                          <p className="text-[9px] text-muted-foreground">min</p>
+                          <p className="text-[11px] text-muted-foreground">min</p>
                         </div>
                       </div>
 
                       {/* Capacity bar */}
                       <div className="mt-3 pt-3 border-t border-border">
                         <div className="flex items-center justify-between mb-1.5">
-                          <span className="text-[9px] text-muted-foreground">Occupancy</span>
-                          <span className="text-[9px] text-brand-ink">8 / 10</span>
+                          <span className="text-[11px] text-muted-foreground">Occupancy</span>
+                          <span className="text-[11px] text-brand-ink">8 / 10</span>
                         </div>
                         <div className="h-1.5 w-full rounded-full bg-subtle overflow-hidden">
                           <motion.div
                             className="h-full rounded-full bg-primary"
                             initial={{ width: 0 }}
                             whileInView={{ width: "80%" }}
+                            transition={explain()}
                             viewport={{ once: true }}
-                            transition={{ duration: 1, delay: 0.6 }}
                           />
                         </div>
                       </div>
@@ -161,14 +150,10 @@ export function MobileIntegrationSection() {
                       ].map((n, i) => (
                         <motion.div
                           key={i}
-                          initial={{ opacity: 0, y: 10 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          viewport={{ once: true }}
-                          transition={{ delay: 0.5 + i * 0.15 }}
                           className="flex items-center justify-between rounded-xl border border-border bg-card px-3 py-2"
                         >
-                          <span className={`text-[10px] ${n.color}`}>{n.msg}</span>
-                          <span className="text-[9px] text-muted-foreground">{n.time}</span>
+                          <span className={`text-[11px] ${n.color}`}>{n.msg}</span>
+                          <span className="text-[11px] text-muted-foreground">{n.time}</span>
                         </motion.div>
                       ))}
                     </div>

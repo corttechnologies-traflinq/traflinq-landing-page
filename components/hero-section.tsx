@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button"
 import { ArrowRight, ChevronRight } from "@/components/icons"
 import { motion, useAnimationFrame, useInView, useReducedMotion } from "framer-motion"
+import { EASE } from "@/lib/motion"
 import { useRef, useState, useCallback, useEffect, forwardRef } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -307,7 +308,7 @@ function IsometricMap() {
       {/* Mode label */}
       <div className="absolute bottom-4 inset-x-0 flex justify-center z-10 pointer-events-none">
         <div
-          className="px-4 py-1.5 rounded-full text-[11px] font-medium transition-all duration-500"
+          className="px-4 py-1.5 rounded-full text-[11px] font-medium transition-all duration-300"
           style={{
             background: isBefore ? "rgba(229,72,77,0.15)" : "rgba(232,105,46,0.15)",
             border: `1px solid ${isBefore ? "rgba(229,72,77,0.4)" : "rgba(232,105,46,0.4)"}`,
@@ -608,7 +609,7 @@ export function HeroSection() {
           <motion.div
             initial={{ opacity: 0, scale: 0.93, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 1.1, delay: 0.3, ease: "easeOut" }}
+            transition={{ duration: 0.8, delay: 0.15, ease: EASE }}
             className="relative"
           >
             <IsometricMap />

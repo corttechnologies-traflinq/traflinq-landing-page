@@ -38,7 +38,22 @@ colors:
   series-indigo-dark: "#7d8cf5"
   series-green: "#2a9f59"
   series-green-dark: "#38b56a"
+  series-purple: "#9b4fc4"
+  series-purple-dark: "#b072e0"
+  danger-solid: "#e5484d"
 typography:
+  display:
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "4.1rem"
+    fontWeight: 600
+    lineHeight: 1.04
+    letterSpacing: "-0.04em"
+  headline:
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "3rem"
+    fontWeight: 600
+    lineHeight: 1.1
+    letterSpacing: "-0.03em"
   page-title:
     fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.5rem"
@@ -174,6 +189,8 @@ One warm accent on cool-neutral zinc, with a validated chart series and a reserv
 ### Secondary
 - **Route Indigo** (`series-indigo`, `series-indigo-dark`): the second chart series. On the company dashboard it always means shuttle trips (coral means chauffeur rides), so do not use it for unrelated data.
 - **Route Green** (`series-green`, `series-green-dark`): the third chart series.
+- **Route Purple** (`series-purple`, `series-purple-dark`): the fourth series; the third route zone on the hero map.
+- **Danger Solid** (`danger-solid`): solid red for "before"/problem marks in illustrations (the before toggle, longer-route badges); text uses Danger ink.
 
 ### Neutral
 - **Frame Grey** (`frame`, `frame-dark`): the shell frame behind the sidebar and around the content panel.
@@ -203,6 +220,8 @@ One warm accent on cool-neutral zinc, with a validated chart series and a reserv
 **Character:** One neutral, well-drawn sans carries everything, from page titles to table cells. Hierarchy comes from weight and size in small steps, never from a second display face.
 
 ### Hierarchy
+- **Display** (600, 2.6rem on phones up to 4.1rem on desktop, 1.04, -0.04em): the hero headline only.
+- **Headline** (600, 2rem on phones, 3rem from `sm`, 1.1, -0.03em): section headings.
 - **Page title** (600, 1.25rem on phones and 1.5rem from `sm`, -0.015em): one per page, in the page header.
 - **Figure** (600, 1.5rem, -0.015em): headline numbers in KPI tiles and chart totals. Trailing units ("M", "%", "km/L") render at 0.6em in muted ink (`Figure` component).
 - **Title** (600, 0.875rem): card titles.

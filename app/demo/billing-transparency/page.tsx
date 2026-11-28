@@ -163,7 +163,7 @@ export default function BillingTransparencyDemo() {
                         </td>
                         <td className="px-8 py-5">
                           <div className="flex items-center gap-3">
-                            <div className="h-7 w-7 rounded-lg bg-subtle flex items-center justify-center text-[10px] font-black text-muted-foreground border border-border">{trip.vendor[0]}</div>
+                            <div className="h-7 w-7 rounded-lg bg-subtle flex items-center justify-center text-[11px] font-black text-muted-foreground border border-border">{trip.vendor[0]}</div>
                             <span className="text-xs text-muted-foreground font-bold">{trip.vendor}</span>
                           </div>
                         </td>
@@ -269,7 +269,7 @@ export default function BillingTransparencyDemo() {
                         <AlertCircle size={16} className="text-brand-ink" />
                         <span className="text-xs font-medium text-brand-ink">Audit Variance Caught</span>
                       </div>
-                      <p className="text-[10px] text-muted-foreground leading-relaxed mb-4 font-medium italic">"{selected.detail!.gapReason}"</p>
+                      <p className="text-[11px] text-muted-foreground leading-relaxed mb-4 font-medium italic">"{selected.detail!.gapReason}"</p>
                       <div className="flex items-baseline gap-2">
                         <p className="text-3xl font-black text-brand-ink tracking-tighter">−PKR {selected.diff.toLocaleString()}</p>
                         <span className="text-[11px] font-medium text-muted-foreground">Adjusted</span>

@@ -11,6 +11,7 @@ import {
   sanitizePhoneInput,
 } from "@/lib/phone"
 import { motion, AnimatePresence } from "framer-motion"
+import { EASE, reveal } from "@/lib/motion"
 import { ArrowRight, CheckCircle2, Download, Loader2, Check } from "@/components/icons"
 import { useEmailOtp } from "@/hooks/use-email-otp"
 
@@ -75,7 +76,7 @@ function SectionHeading({ number, title }: { number: string; title: string }) {
   return (
     <div className="flex items-center gap-3 mb-1">
       <div className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-brand/10 border border-brand/30">
-        <span className="text-[10px] font-black text-brand-ink">{number}</span>
+        <span className="text-[11px] font-black text-brand-ink">{number}</span>
       </div>
       <span className="text-[11px] font-medium text-brand-ink">{title}</span>
       <div className="flex-1 h-px bg-subtle" />
@@ -168,11 +169,7 @@ export function BriefingFormSection() {
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-          <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
+          <motion.div {...reveal}
           >
             <h2 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl leading-tight">
               {t("title")}
@@ -196,11 +193,7 @@ export function BriefingFormSection() {
             </div>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7, ease: "easeOut", delay: 0.1 }}
+          <motion.div {...reveal}
           >
             <AnimatePresence mode="wait">
               {!submitted ? (
@@ -439,7 +432,7 @@ export function BriefingFormSection() {
                   key="success"
                   initial={{ opacity: 0, scale: 0.97 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5, ease: "easeOut" }}
+                  transition={{ duration: 0.5, ease: EASE }}
                   className="rounded-2xl border border-brand/20 bg-brand/[0.04] p-6 sm:p-10 flex flex-col items-start gap-6"
                 >
                   <div className="h-14 w-14 rounded-2xl bg-brand/10 border border-brand/20 flex items-center justify-center">
@@ -472,7 +465,7 @@ export function BriefingFormSection() {
                         <Download className="h-4 w-4" />
                       </div>
                       {t("success.downloadProfile")}
-                      <span className="text-[10px] text-muted-foreground font-normal ms-1">{t("success.pdf")}</span>
+                      <span className="text-[11px] text-muted-foreground font-normal ms-1">{t("success.pdf")}</span>
                     </a>
                     <p className="text-xs text-muted-foreground leading-relaxed ps-11">
                       {t("success.downloadDesc")}

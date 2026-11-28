@@ -7,9 +7,9 @@ interface FadeContentProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
   /** Kept for API compatibility; blur-in is intentionally no longer applied. */
   blur?: boolean;
-  /** Duration in ms (values <= 10 are treated as seconds). */
+  /** Duration in ms (values <= 10 are treated as seconds). Defaults to the site's 600ms reveal. */
   duration?: number;
-  /** Delay in ms (values <= 10 are treated as seconds). */
+  /** Delay in ms (values <= 10 are treated as seconds), capped at 100ms so content never lags. */
   delay?: number;
   /** Fraction of the element that must be visible before revealing. */
   threshold?: number;
@@ -18,14 +18,15 @@ interface FadeContentProps extends React.HTMLAttributes<HTMLDivElement> {
 const toMs = (v: number) => (v > 10 ? v : v * 1000);
 
 /**
- * Lightweight reveal: opacity + short rise, triggered by IntersectionObserver.
+ * Section reveal (lib/motion.ts language): starts readable at 40% opacity, 14px low, and settles in
+ * 600ms once it scrolls into view. Never invisible at rest. Triggered by IntersectionObserver.
  * IntersectionObserver (unlike precomputed scroll offsets) stays correct when
  * code-split sections above it load late and shift the layout.
  */
 const FadeContent: React.FC<FadeContentProps> = ({
   children,
   blur: _blur,
-  duration = 700,
+  duration = 600,
   delay = 0,
   threshold = 0.1,
   className = '',
@@ -34,6 +35,7 @@ const FadeContent: React.FC<FadeContentProps> = ({
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  const wait = Math.min(toMs(delay), 100);
 
   useEffect(() => {
     const el = ref.current;
@@ -52,7 +54,7 @@ const FadeContent: React.FC<FadeContentProps> = ({
           io.disconnect();
         }
       },
-      { threshold, rootMargin: '0px 0px -40px 0px' }
+      { threshold, rootMargin: '0px 0px -80px 0px' }
     );
     io.observe(el);
     return () => io.disconnect();
@@ -61,11 +63,12 @@ const FadeContent: React.FC<FadeContentProps> = ({
   return (
     <div
       ref={ref}
+      data-reveal=""
       className={className}
       style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? 'none' : 'translateY(16px)',
-        transition: `opacity ${toMs(duration)}ms cubic-bezier(0.22, 1, 0.36, 1) ${toMs(delay)}ms, transform ${toMs(duration)}ms cubic-bezier(0.22, 1, 0.36, 1) ${toMs(delay)}ms`,
+        opacity: visible ? 1 : 0.4,
+        transform: visible ? 'none' : 'translateY(14px)',
+        transition: `opacity ${toMs(duration)}ms cubic-bezier(0.22, 1, 0.36, 1) ${wait}ms, transform ${toMs(duration)}ms cubic-bezier(0.22, 1, 0.36, 1) ${wait}ms`,
         ...style,
       }}
       {...props}

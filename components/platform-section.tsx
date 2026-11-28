@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { reveal } from "@/lib/motion"
 import { ArrowRight, Calendar, Play, MonitorPlay } from "@/components/icons"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -49,11 +50,7 @@ export function PlatformSection() {
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
+        <motion.div {...reveal}
           className="mb-16"
         >
           <h2 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl leading-tight max-w-2xl">
@@ -69,10 +66,6 @@ export function PlatformSection() {
           {resolvedActions.map((item, i) => (
             <motion.div
               key={item.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: i * 0.12, ease: [0.21, 0.45, 0.32, 0.9] }}
             >
               <Link
                 href={item.href}
@@ -111,11 +104,7 @@ export function PlatformSection() {
           ))}
 
           {/* Explore the Platform — Video Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.24, ease: [0.21, 0.45, 0.32, 0.9] }}
+          <motion.div {...reveal}
             className="flex flex-col rounded-2xl border border-border bg-card overflow-hidden hover:border-line-strong transition-all duration-300"
           >
             {/* Video Placeholder */}

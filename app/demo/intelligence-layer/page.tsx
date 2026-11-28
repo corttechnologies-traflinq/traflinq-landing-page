@@ -2,6 +2,7 @@
 
 import { DashboardShell } from "@/components/dashboard-shell"
 import { motion } from "framer-motion"
+import { EASE } from "@/lib/motion"
 import {
   BrainCircuit, Zap, ArrowRight, TrendingDown,
   TrendingUp, Navigation, Users, Clock, Fuel, Info
@@ -190,14 +191,14 @@ export default function IntelligenceLayerDemo() {
                     className="w-full bg-brand/60 rounded-t-sm group-hover:bg-primary-hover transition-colors"
                     initial={{ height: 0 }}
                     animate={{ height: `${d.ghost}%` }}
-                    transition={{ delay: i * 0.08, duration: 0.8, ease: "easeOut" }}
+                    transition={{ delay: i * 0.08, duration: 0.8, ease: EASE }}
                   />
                   {/* Filled (growing) */}
                   <motion.div
                     className="w-full bg-success/40 rounded-b-sm group-hover:bg-success/60 transition-colors"
                     initial={{ height: 0 }}
                     animate={{ height: `${Math.min(d.filled * 0.4, 40)}%` }}
-                    transition={{ delay: i * 0.08 + 0.1, duration: 0.8, ease: "easeOut" }}
+                    transition={{ delay: i * 0.08 + 0.1, duration: 0.8, ease: EASE }}
                   />
                 </div>
               ))}
@@ -205,7 +206,7 @@ export default function IntelligenceLayerDemo() {
 
             <div className="flex justify-between mt-2 mb-4">
               {GHOST_DATA.map((d) => (
-                <span key={d.week} className="flex-1 text-center text-[9px] text-muted-foreground">{d.week}</span>
+                <span key={d.week} className="flex-1 text-center text-[11px] text-muted-foreground">{d.week}</span>
               ))}
             </div>
 
@@ -244,7 +245,7 @@ export default function IntelligenceLayerDemo() {
                       className={`h-full rounded-full ${item.good ? "bg-success" : "bg-primary"}`}
                       initial={{ width: "0%" }}
                       animate={{ width: `${item.bar}%` }}
-                      transition={{ duration: 1.2, ease: "easeOut" }}
+                      transition={{ duration: 1.2, ease: EASE }}
                     />
                   </div>
                 </div>
@@ -278,7 +279,7 @@ export default function IntelligenceLayerDemo() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-xs font-medium text-foreground">{item.action}</p>
-                      <p className="text-[10px] text-muted-foreground mt-1 leading-snug font-medium">{item.detail}</p>
+                      <p className="text-[11px] text-muted-foreground mt-1 leading-snug font-medium">{item.detail}</p>
                     </div>
                     <span className="text-[11px] font-medium text-muted-foreground shrink-0">{item.time}</span>
                   </motion.div>

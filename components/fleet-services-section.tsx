@@ -2,6 +2,7 @@
 
 import { Lock, Globe, Layers, Cpu } from "@/components/icons"
 import { motion } from "framer-motion"
+import { reveal } from "@/lib/motion"
 
 const pillars = [
   {
@@ -39,11 +40,7 @@ export function FleetServicesSection() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
 
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7 }}
+        <motion.div {...reveal}
           className="max-w-3xl"
         >
           <h2 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl leading-tight">
@@ -61,10 +58,6 @@ export function FleetServicesSection() {
             {pillars.map((pillar, i) => (
               <motion.div
                 key={pillar.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.1 + i * 0.1 }}
                 className="rounded-2xl border border-border bg-card p-6 hover:border-border hover:bg-card transition-all"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 border border-brand/20 mb-4">
@@ -77,11 +70,7 @@ export function FleetServicesSection() {
           </div>
 
           {/* Right: Tech stack diagram */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7, delay: 0.2 }}
+          <motion.div {...reveal}
             className="relative"
           >
             <div className="absolute -inset-4 bg-brand/3 rounded-2xl blur-3xl" />
@@ -92,10 +81,6 @@ export function FleetServicesSection() {
                 {stackLayers.map((layer, i) => (
                   <motion.div
                     key={layer.label}
-                    initial={{ opacity: 0, x: -15 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: 0.3 + i * 0.12 }}
                     className={`rounded-xl border ${layer.color} px-5 py-4`}
                   >
                     <div className="flex items-center justify-between">
@@ -107,10 +92,8 @@ export function FleetServicesSection() {
                         {[...Array(3)].map((_, j) => (
                           <motion.div
                             key={j}
-                            className="h-1.5 w-1.5 rounded-full bg-current opacity-30"
+                            className="h-1.5 w-1.5 rounded-full bg-current opacity-50"
                             style={{ color: i === 0 ? '#e8692e' : i === 1 ? '#7d8cf5' : i === 2 ? '#b072e0' : 'var(--foreground)' }}
-                            animate={{ opacity: [0.3, 0.7, 0.3] }}
-                            transition={{ duration: 2, repeat: Infinity, delay: j * 0.3 + i * 0.2 }}
                           />
                         ))}
                       </div>
@@ -131,13 +114,9 @@ export function FleetServicesSection() {
                 {["ISO 27001", "GDPR Ready", "MENA Compliant"].map((cert, i) => (
                   <motion.div
                     key={cert}
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.8 + i * 0.1 }}
                     className="rounded-lg border border-border bg-card py-2 px-3 text-center"
                   >
-                    <p className="text-[9px] text-muted-foreground tracking-wide">{cert}</p>
+                    <p className="text-[11px] text-muted-foreground tracking-wide">{cert}</p>
                   </motion.div>
                 ))}
               </div>

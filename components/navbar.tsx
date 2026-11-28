@@ -5,6 +5,7 @@ import Link from "next/link"
 import { Menu, X } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { motion, AnimatePresence } from "framer-motion"
+import { EASE } from "@/lib/motion"
 import { useTranslations } from "next-intl"
 import { useLocale } from "@/lib/locale-context"
 import { usePathname } from "next/navigation"
@@ -113,6 +114,7 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2, ease: EASE }}
             className="lg:hidden overflow-hidden bg-background border-t border-border"
           >
             <div className="space-y-1 px-6 pb-8 pt-4">
@@ -132,9 +134,6 @@ export function Navbar() {
               {navItems.map((item, i) => (
                 <motion.div
                   key={item.id}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
                 >
                   <Link
                     href={item.href}
@@ -147,9 +146,6 @@ export function Navbar() {
               ))}
               <motion.div 
                 className="pt-6"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
               >
                 <Button asChild className="h-12 w-full rounded-lg bg-primary text-base font-semibold text-primary-foreground hover:bg-primary-hover">
                   <Link href="https://calendar.app.google/qeHQgMANfWNr77yz6" target="_blank" rel="noopener noreferrer" onClick={() => setMobileMenuOpen(false)}>

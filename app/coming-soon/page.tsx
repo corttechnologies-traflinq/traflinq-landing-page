@@ -56,7 +56,7 @@ export default function ComingSoon() {
               <div className="mt-4 flex items-center gap-2 text-sm text-brand-ink">
                 <div className="flex -space-x-2 rtl:space-x-reverse">
                   {[1, 2, 3].map((i) => (
-                    <div key={i} className="w-6 h-6 rounded-full bg-brand/10 border border-brand/30 flex items-center justify-center text-[10px] text-brand-ink font-bold">
+                    <div key={i} className="w-6 h-6 rounded-full bg-brand/10 border border-brand/30 flex items-center justify-center text-[11px] text-brand-ink font-bold">
                       {i}
                     </div>
                   ))}
@@ -68,7 +68,7 @@ export default function ComingSoon() {
               {[40, 65, 45, 90, 55, 75, 45].map((h, i) => (
                 <div
                   key={i}
-                  className="w-3 bg-brand/10 rounded-t-full transition-all duration-500 group-hover:bg-primary group-hover:animate-pulse"
+                  className="w-3 bg-brand/10 rounded-t-full transition-colors duration-300 group-hover:bg-primary"
                   style={{ height: `${h}%`, transitionDelay: `${i * 100}ms` }}
                 />
               ))}
