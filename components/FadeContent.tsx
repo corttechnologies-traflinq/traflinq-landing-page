@@ -9,7 +9,7 @@ interface FadeContentProps extends React.HTMLAttributes<HTMLDivElement> {
   blur?: boolean;
   /** Duration in ms (values <= 10 are treated as seconds). Defaults to the site's 600ms reveal. */
   duration?: number;
-  /** Delay in ms (values <= 10 are treated as seconds), capped at 100ms so content never lags. */
+  /** Delay in ms (values <= 10 are treated as seconds), capped at 150ms: one beat after its heading, never longer. */
   delay?: number;
   /** Fraction of the element that must be visible before revealing. */
   threshold?: number;
@@ -35,7 +35,7 @@ const FadeContent: React.FC<FadeContentProps> = ({
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
-  const wait = Math.min(toMs(delay), 100);
+  const wait = Math.min(toMs(delay), 150);
 
   useEffect(() => {
     const el = ref.current;

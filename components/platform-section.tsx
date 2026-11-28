@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { reveal } from "@/lib/motion"
+import { reveal, revealAfterHeading } from "@/lib/motion"
 import { ArrowRight, Calendar, Play, MonitorPlay } from "@/components/icons"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -104,7 +104,7 @@ export function PlatformSection() {
           ))}
 
           {/* Explore the Platform — Video Card */}
-          <motion.div {...reveal}
+          <motion.div {...revealAfterHeading}
             className="flex flex-col rounded-2xl border border-border bg-card overflow-hidden hover:border-line-strong transition-all duration-300"
           >
             {/* Video Placeholder */}

@@ -22,3 +22,9 @@ export const reveal = {
 
 /** Explanatory motion (charts, route lines): 0.6s, optional short delay. */
 export const explain = (delay = 0) => ({ duration: 0.6, ease: EASE, delay })
+
+/** Content under a heading: the same reveal, 150ms behind, so the heading always lands first. */
+export const revealAfterHeading = {
+  ...reveal,
+  transition: { ...reveal.transition, delay: 0.15 },
+} as const

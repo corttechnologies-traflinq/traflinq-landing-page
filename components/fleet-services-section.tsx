@@ -2,7 +2,7 @@
 
 import { Lock, Globe, Layers, Cpu } from "@/components/icons"
 import { motion } from "framer-motion"
-import { reveal } from "@/lib/motion"
+import { reveal, revealAfterHeading } from "@/lib/motion"
 
 const pillars = [
   {
@@ -70,7 +70,7 @@ export function FleetServicesSection() {
           </div>
 
           {/* Right: Tech stack diagram */}
-          <motion.div {...reveal}
+          <motion.div {...revealAfterHeading}
             className="relative"
           >
             <div className="absolute -inset-4 bg-brand/3 rounded-2xl blur-3xl" />

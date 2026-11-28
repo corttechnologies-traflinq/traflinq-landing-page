@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { explain, reveal } from "@/lib/motion"
+import { explain, reveal, revealAfterHeading } from "@/lib/motion"
 import { Database, DollarSign, TrendingUp } from "@/components/icons"
 import { useTranslations } from "next-intl"
 
@@ -58,7 +58,7 @@ export function ProblemSection() {
             </div>
           </motion.div>
 
-          <motion.div {...reveal}
+          <motion.div {...revealAfterHeading}
             className="relative"
           >
             <div className="absolute -inset-8 bg-brand/3 rounded-2xl blur-3xl" />

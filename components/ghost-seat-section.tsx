@@ -2,7 +2,7 @@
 
 import { BarChart3, GitBranch } from "@/components/icons"
 import { motion } from "framer-motion"
-import { explain, reveal } from "@/lib/motion"
+import { explain, reveal, revealAfterHeading } from "@/lib/motion"
 
 const bullets = [
   {
@@ -24,7 +24,7 @@ export function GhostSeatSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
 
           {/* Left: Visual — abstract architectural/motion representation */}
-          <motion.div {...reveal}
+          <motion.div {...revealAfterHeading}
             className="relative order-2 lg:order-1"
           >
             <div className="absolute -inset-6 bg-info/4 rounded-2xl blur-3xl" />

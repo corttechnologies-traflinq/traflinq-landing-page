@@ -25,7 +25,7 @@ export function OperationalSuccessReports() {
           {CONTROLS.map(({ key, icon: Icon }, i) => (
             <FadeContent
               key={key}
-              delay={i * 70}
+              delay={150}
               className="border-border p-7 sm:p-8 [&:not(:first-child)]:border-t sm:[&:nth-child(2)]:border-t-0 sm:[&:nth-child(even)]:border-s"
             >
               <dt className="flex items-center gap-3">

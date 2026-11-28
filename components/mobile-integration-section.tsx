@@ -2,7 +2,7 @@
 
 import { Bell, ShieldCheck } from "@/components/icons"
 import { motion } from "framer-motion"
-import { explain, reveal } from "@/lib/motion"
+import { explain, reveal, revealAfterHeading } from "@/lib/motion"
 
 const bullets = [
   {
@@ -52,7 +52,7 @@ export function MobileIntegrationSection() {
           </motion.div>
 
           {/* Right: Phone mockup with app UI */}
-          <motion.div {...reveal}
+          <motion.div {...revealAfterHeading}
             className="relative flex justify-center"
           >
 

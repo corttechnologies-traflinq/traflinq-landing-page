@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react"
 import { motion } from "framer-motion"
-import { EASE, reveal } from "@/lib/motion"
+import { EASE, reveal, revealAfterHeading } from "@/lib/motion"
 import { Slider } from "@/components/ui/slider"
 import { TrendingDown, TrendingUp, AlertTriangle, CheckCircle2 } from "@/components/icons"
 
@@ -73,7 +73,7 @@ export function LeakageCalculator() {
         <div className="grid lg:grid-cols-2 gap-10 items-start">
 
           {/* ── Left: Inputs ── */}
-          <motion.div {...reveal}
+          <motion.div {...revealAfterHeading}
             className="rounded-2xl border border-border bg-card p-8"
           >
             <p className="text-xs text-muted-foreground font-medium mb-8">
@@ -160,7 +160,7 @@ export function LeakageCalculator() {
           </motion.div>
 
           {/* ── Right: Output ── */}
-          <motion.div {...reveal}
+          <motion.div {...revealAfterHeading}
             className="space-y-5"
           >
             {/* Projected Monthly Leakage */}

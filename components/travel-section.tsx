@@ -59,7 +59,7 @@ export function TravelSection() {
           {groups.map((group, gi) => (
             <FadeContent
               key={group.key}
-              delay={gi * 90}
+              delay={150}
               className="pt-10 lg:px-10 lg:first:ps-0 lg:last:pe-0 lg:[&:not(:first-child)]:border-s lg:[&:not(:first-child)]:border-border"
             >
               <p className="text-xs font-medium text-brand-ink">

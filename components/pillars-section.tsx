@@ -21,7 +21,7 @@ export function PillarsSection() {
 
         <div className="grid gap-5 lg:grid-cols-2">
           {/* Feature card: real product screenshot, shown crisply */}
-          <FadeContent className="panel overflow-hidden rounded-2xl lg:col-span-2">
+          <FadeContent delay={150} className="panel overflow-hidden rounded-2xl lg:col-span-2">
             <div className="grid items-center gap-10 p-8 sm:p-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
               <div>
                 <PillarIndex n={1} />
@@ -60,7 +60,7 @@ export function PillarsSection() {
           {SECONDARY.map(({ key, icon: Icon }, i) => (
             <FadeContent
               key={key}
-              delay={i * 90}
+              delay={150}
               className="panel group rounded-2xl p-8 transition-colors duration-300 hover:border-line-strong sm:p-10"
             >
               <PillarIndex n={i + 2} />

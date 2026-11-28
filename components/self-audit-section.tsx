@@ -3,7 +3,7 @@
 import { startTransition, useEffect, useState } from "react"
 import Link from "next/link"
 import { motion } from "framer-motion"
-import { reveal } from "@/lib/motion"
+import { reveal, revealAfterHeading } from "@/lib/motion"
 import { useTranslations } from "next-intl"
 import { usePathname } from "next/navigation"
 import { ArrowRight, Bus, ClipboardCheck, MapPin, Plane, Sparkles, Wallet } from "@/components/icons"
@@ -87,7 +87,7 @@ export function SelfAuditSection() {
         </motion.div>
 
         <div className="relative grid items-stretch gap-5 lg:grid-cols-2">
-          <motion.div {...reveal}
+          <motion.div {...revealAfterHeading}
             className="panel flex h-full flex-col rounded-2xl p-5 sm:p-7"
           >
             <AuditFormCard
@@ -100,7 +100,7 @@ export function SelfAuditSection() {
             />
           </motion.div>
 
-          <motion.div {...reveal}
+          <motion.div {...revealAfterHeading}
             className="flex h-full flex-col gap-3"
           >
             <div className="panel flex-1 rounded-2xl p-5 sm:p-6">
