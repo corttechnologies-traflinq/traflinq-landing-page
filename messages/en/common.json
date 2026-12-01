@@ -106,6 +106,14 @@
         "emailRequired": "Please enter a valid email first",
         "domainNotAllowed": "This email domain is not supported."
       }
+    },
+    "cookies": {
+      "title": "We value your privacy",
+      "description": "We use cookies to analyze traffic and improve your experience. Accept to help us measure site usage, or decline to use only essential cookies.",
+      "accept": "Accept",
+      "reject": "Decline",
+      "privacyPolicy": "Privacy Policy",
+      "ariaLabel": "Cookie consent"
     }
   }
 }

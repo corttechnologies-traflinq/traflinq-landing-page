@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Analytics } from '@vercel/analytics/react'
-import { SpeedInsights } from '@vercel/speed-insights/next'
+import { CookieConsent } from '@/components/cookie-consent'
 import { LocaleProvider } from '@/components/locale-provider'
 import { MotionProvider } from '@/components/motion-provider'
 import { geist, notoSansArabic } from './fonts'
@@ -109,6 +108,7 @@ export default function RootLayout({
           <LocaleProvider>
             <MotionProvider>
               {children}
+              <CookieConsent />
             </MotionProvider>
           </LocaleProvider>
         </ThemeProvider>
@@ -116,8 +116,6 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   )
