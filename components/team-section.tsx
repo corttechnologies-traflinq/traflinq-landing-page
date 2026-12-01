@@ -25,7 +25,7 @@ export function TeamSection() {
       role: t("members.hashir.role"),
       bio: t("members.hashir.bio"),
       linkedin: "https://www.linkedin.com/in/hashirahmedkhan/",
-      image: "/Gemini_Generated_Image_3svsc53svsc53svs.png",
+      image: "/hashir.png",
       initial: "H",
     },
   ]
