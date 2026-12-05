@@ -55,6 +55,7 @@ import {
   HistoryIcon,
   InformationCircleIcon,
   Layers01Icon,
+  Leaf01Icon,
   Link02Icon,
   Linkedin01Icon,
   Loading03Icon,
@@ -90,6 +91,7 @@ import {
   Sun03Icon,
   TaskDone01Icon,
   Tick02Icon,
+  TreeDeciduousIcon,
   TrendingDownIcon,
   TrendingUpIcon,
   UserMinus01Icon,
@@ -170,6 +172,7 @@ export const HelpCircle = /* @__PURE__ */ createIcon(HelpCircleIcon, "HelpCircle
 export const History = /* @__PURE__ */ createIcon(HistoryIcon, "History")
 export const Info = /* @__PURE__ */ createIcon(InformationCircleIcon, "Info")
 export const Layers = /* @__PURE__ */ createIcon(Layers01Icon, "Layers")
+export const Leaf = /* @__PURE__ */ createIcon(Leaf01Icon, "Leaf")
 export const LayoutDashboard = /* @__PURE__ */ createIcon(DashboardSquare02Icon, "LayoutDashboard")
 export const Link2 = /* @__PURE__ */ createIcon(Link02Icon, "Link2")
 export const Linkedin = /* @__PURE__ */ createIcon(Linkedin01Icon, "Linkedin")
@@ -204,6 +207,7 @@ export const Smartphone = /* @__PURE__ */ createIcon(SmartPhone01Icon, "Smartpho
 export const Sparkles = /* @__PURE__ */ createIcon(SparklesIcon, "Sparkles")
 export const Star = /* @__PURE__ */ createIcon(StarIcon, "Star")
 export const Sun = /* @__PURE__ */ createIcon(Sun03Icon, "Sun")
+export const TreeDeciduous = /* @__PURE__ */ createIcon(TreeDeciduousIcon, "TreeDeciduous")
 export const TrendingDown = /* @__PURE__ */ createIcon(TrendingDownIcon, "TrendingDown")
 export const TrendingUp = /* @__PURE__ */ createIcon(TrendingUpIcon, "TrendingUp")
 export const Twitter = /* @__PURE__ */ createIcon(NewTwitterIcon, "Twitter")

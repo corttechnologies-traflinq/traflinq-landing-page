@@ -356,6 +356,54 @@
         }
       }
     },
+    "esg": {
+      "title": "Every litre saved is carbon you can report",
+      "description": "The trip, fuel and idling data that finds your savings also measures your shuttle fleet's CO₂ footprint, and shows how much the recommended changes would avoid. Numbers your ESG report can stand on.",
+      "panel": {
+        "title": "Carbon & ESG impact",
+        "range": "Shuttle fleet, last 30 days",
+        "sample": "Sample figures",
+        "heroLabel": "CO₂ you could avoid every month",
+        "heroUnit": "kg CO₂e / month",
+        "heroYear": "≈ {tonnes} t a year",
+        "fromRoutes": "Route changes",
+        "fromIdling": "Idling",
+        "fuelSaved": "Fuel saved",
+        "nowVsAfter": "Now vs after the changes",
+        "now": "Now",
+        "after": "After",
+        "less": "{pct}% less",
+        "driving": "Driving",
+        "drivingHint": "{litres} L of diesel",
+        "idling": "Idling",
+        "idlingHint": "{hours} h idle",
+        "perEmployee": "Per employee",
+        "perEmployeeHint": "{employees} employees",
+        "trees": "Same as ≈ {trees} trees absorbing CO₂ for a year",
+        "kg": "{value} kg",
+        "litres": "{value} L",
+        "unitKg": "kg"
+      },
+      "method": {
+        "title": "How each number is worked out",
+        "items": {
+          "driving": {
+            "title": "Driving",
+            "description": "Litres burned on every completed trip, times the fuel's emission factor: 2.68 kg CO₂e per litre of diesel, 2.31 per litre of petrol."
+          },
+          "idling": {
+            "title": "Idling",
+            "description": "Every stop of more than 2 minutes with the engine running, waits at pickup points included, priced at the vehicle class's idle burn rate with the AC on or off."
+          },
+          "avoided": {
+            "title": "What you could avoid",
+            "description": "Fuel saved by the route merges, resequencing and smaller vehicles Traflinq recommends, plus avoidable idling. Shown per month, per year, per employee and in trees, at 21.77 kg of CO₂ per tree a year."
+          }
+        },
+        "note": "Every figure in the app opens to show its formula and inputs, so your sustainability team can check the working.",
+        "cta": "See your fleet's footprint"
+      }
+    },
     "footer": {
       "tagline": "The Operating System for Corporate Mobility.",
       "social": {
